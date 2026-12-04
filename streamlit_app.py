@@ -26,6 +26,33 @@ ITEMS = {
     "teddy": {"name": "곰 인형", "weight": 14, "color": "#d9a679"},
     "headphones": {"name": "헤드폰", "weight": 4, "color": "#b8b8d1"},
     "sunglasses": {"name": "선글라스", "weight": 2, "color": "#f6bd60"},
+    "socks": {"name": "양말", "weight": 6, "color": "#ffd6a5"},
+    "shirt_dry": {"name": "운동복", "weight": 9, "color": "#9bf6d5"},
+    "shampoo": {"name": "샴푸", "weight": 13, "color": "#caf0f8"},
+    "sunscreen": {"name": "선크림", "weight": 7, "color": "#ffe066"},
+    "washbag": {"name": "세면 파우치", "weight": 15, "color": "#e4c1f9"},
+    "passport": {"name": "여권", "weight": 1, "color": "#90cdf4"},
+    "notebook": {"name": "여행 노트", "weight": 8, "color": "#caffbf"},
+    "sandwich": {"name": "샌드위치", "weight": 5, "color": "#ffc9c9"},
+    "apple": {"name": "사과", "weight": 3, "color": "#ffadad"},
+    "candy": {"name": "사탕", "weight": 2, "color": "#ffccf9"},
+    "fan": {"name": "휴대용 선풍기", "weight": 11, "color": "#bde0fe"},
+    "beachball": {"name": "비치볼", "weight": 15, "color": "#ffca8a"},
+    "guidebook": {"name": "여행 책자", "weight": 18, "color": "#bdb2ff"},
+    "swimwear": {"name": "수영복", "weight": 14, "color": "#ffafcc"},
+    "flask": {"name": "보온병", "weight": 12, "color": "#a0c4ff"},
+    "firstaid": {"name": "응급 키트", "weight": 10, "color": "#ffb3c1"},
+    "powerbank": {"name": "보조 배터리", "weight": 17, "color": "#b9fbc0"},
+    "earbuds": {"name": "이어폰", "weight": 4, "color": "#c5b9ff"},
+    "watch": {"name": "손목시계", "weight": 2, "color": "#a5d8ff"},
+    "keys": {"name": "열쇠", "weight": 1, "color": "#d8d8d8"},
+    "slippers": {"name": "실내화", "weight": 9, "color": "#ffddd2"},
+    "gloves": {"name": "장갑", "weight": 5, "color": "#cce3de"},
+    "map": {"name": "지도", "weight": 4, "color": "#fff1a8"},
+    "perfume": {"name": "향수", "weight": 6, "color": "#d0bdf4"},
+    "scarf": {"name": "목도리", "weight": 8, "color": "#fec89a"},
+    "raincoat": {"name": "우비", "weight": 19, "color": "#99d98c"},
+    "binoculars": {"name": "쌍안경", "weight": 20, "color": "#7ea6d8"},
 }
 
 CHALLENGES = [
@@ -195,9 +222,8 @@ APP_HTML = r"""
   }
   .conveyor-track {
     position: relative; z-index: 1; display: flex; width: max-content;
-    animation: conveyor-move 52s linear infinite;
+    animation: conveyor-move 44s linear infinite;
   }
-  .conveyor-window:hover .conveyor-track { animation-play-state: paused; }
   .conveyor-group { display: flex; flex: 0 0 auto; gap: 10px; padding-right: 10px; }
   @keyframes conveyor-move { to { transform: translateX(-50%); } }
   .item-card {
@@ -529,7 +555,7 @@ APP_HTML = r"""
   <div class="game-grid">
     <section class="panel">
       <h2>🎒 컨베이어 벨트</h2>
-      <p class="hint">벨트 배경을 좌우로 끌어 움직여 보세요. 짐은 캐리어로 끌어 담아요. 같은 물건은 최대 2개까지!</p>
+      <p class="hint">벨트가 멈추지 않고 계속 돌아가요. 배경을 좌우로 끌어 볼 수도 있고, 마음에 드는 짐은 캐리어로 끌어 담아요. 같은 물건은 최대 2개까지!</p>
       <div id="item-grid" class="conveyor-window">
         <div id="conveyor-track" class="conveyor-track"></div>
         <div class="conveyor-belt" aria-hidden="true"></div>
@@ -729,7 +755,12 @@ function weightText(tenths) {
 }
 
 function itemImage(id) {
-  return `<svg viewBox="0 0 100 82" role="img" aria-label="${ITEMS[id].name} 그림">${ITEM_ART[id]}</svg>`;
+  const art = ITEM_ART[id] || `
+    <rect x="17" y="20" width="66" height="49" rx="12" fill="${ITEMS[id].color}" stroke="#5f5a70" stroke-width="4"/>
+    <circle cx="50" cy="44" r="11" fill="#fff" opacity=".8"/>
+    <path d="M50 36v16m-8-8h16" stroke="#7d6f91" stroke-width="4" stroke-linecap="round"/>
+  `;
+  return `<svg viewBox="0 0 100 82" role="img" aria-label="${ITEMS[id].name} 그림">${art}</svg>`;
 }
 
 function renderSuitcaseOptions() {
@@ -1058,7 +1089,8 @@ function renderItems() {
   `).join("");
   const visualCopy = cards.replace(/<button class="add-button"/g, '<button class="add-button" tabindex="-1"');
   document.getElementById("conveyor-track").innerHTML =
-    `<div class="conveyor-group">${cards}</div><div class="conveyor-group" aria-hidden="true">${visualCopy}</div>`;
+    `<div class="conveyor-group">${cards}</div>` +
+    `<div class="conveyor-group" aria-hidden="true">${visualCopy}</div>`;
 }
 
 function updateItemAvailability() {
