@@ -135,6 +135,17 @@ APP_HTML = r"""
     background: linear-gradient(135deg, #fffdf2, #fff3d4);
     box-shadow: 0 5px 0 #eadbb3;
   }
+  .passport-stamp {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; margin-bottom: 14px; padding: 10px 13px;
+    border: 2px dashed #b39a57; border-radius: 14px;
+    color: #755d32; background: rgba(255, 248, 217, .88);
+  }
+  .passport-stamp strong { font-size: 18px; }
+  .passport-stamp span:last-child {
+    padding: 7px 9px; border: 2px solid #b39a57; border-radius: 50%;
+    transform: rotate(-7deg); font-size: 12px; font-weight: 900;
+  }
   .passport-summary {
     display: grid; gap: 7px; margin: 16px 0; padding: 13px;
     border-radius: 13px; background: rgba(255, 255, 255, .75);
@@ -148,6 +159,21 @@ APP_HTML = r"""
   .passport-actions { display: flex; justify-content: center; gap: 10px; margin-top: 16px; }
   .passport-back { color: #625a69; background: #eee9f2; }
   .passport-submit { color: #fff; background: #58a987; }
+  .traveler-banner {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 14px; margin-bottom: 16px; padding: 16px 18px;
+    border: 2px solid #d8cced; border-radius: 18px;
+    background: linear-gradient(100deg, #f8f3ff, #fff7e8 65%, #edfaff);
+  }
+  .traveler-banner-copy strong {
+    display: block; color: #5d4a83; font-size: clamp(20px, 3vw, 28px);
+  }
+  .traveler-banner-copy span { display: block; margin-top: 4px; color: #756c80; font-weight: 700; }
+  .traveler-badge {
+    flex: 0 0 auto; display: grid; width: 72px; height: 72px; place-items: center;
+    border: 3px solid #fff; border-radius: 50%; background: #ffd77a;
+    box-shadow: 0 4px 0 #e4ba5c; font-size: 38px;
+  }
   .game-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
   h2 { margin: 0 0 4px; font-size: 21px; }
   .hint { margin: 0 0 13px; color: #756c80; font-size: 14px; }
@@ -288,6 +314,27 @@ APP_HTML = r"""
   .certificate-total strong { font-size: 21px; }
   .certificate-signoff { margin: 18px 0 0; color: #7b6540; font-weight: 700; }
   .feedback.limit { color: #9c5735; background: #fff0df; }
+  .check-modal {
+    position: fixed; inset: 0; z-index: 1050; display: grid; place-items: center;
+    padding: 20px; background: rgba(35, 42, 59, .66); backdrop-filter: blur(4px);
+  }
+  .check-card {
+    width: min(480px, 100%); padding: 28px 24px 22px;
+    border: 4px solid #eee2a6; border-radius: 24px;
+    background: linear-gradient(135deg, #fffdf4, #eefaff);
+    box-shadow: 0 18px 55px rgba(27, 31, 45, .32); text-align: center;
+  }
+  .check-card.success { border-color: #78c69a; background: linear-gradient(135deg, #f4fff7, #fff8df); }
+  .check-icon { margin: 0; font-size: 58px; }
+  .check-card h2 { margin: 8px 0; }
+  .check-message { margin: 8px 0 18px; color: #665c75; line-height: 1.6; font-weight: 800; }
+  .check-actions { display: flex; justify-content: center; gap: 10px; }
+  .check-dismiss { color: #514d63; background: #eee9f2; }
+  .check-certificate { color: #fff; background: #58a987; }
+  .check-answer-button {
+    display: block; margin: 14px auto 0; min-width: 180px;
+    color: #fff; background: #8067c7; font-size: 16px;
+  }
   .warning-modal {
     position: fixed; inset: 0; z-index: 1100; display: grid; place-items: center;
     padding: 20px; background: rgba(67, 25, 30, .68); backdrop-filter: blur(4px);
@@ -360,6 +407,10 @@ APP_HTML = r"""
     <p class="hint">여권에 이름을 적으면 짐 싸기를 시작할 수 있어요.</p>
     <div class="passport-card">
       <form id="passport-form">
+        <div class="passport-stamp" aria-live="polite">
+          <strong id="passport-name-preview">여행자 이름을 작성해 주세요</strong>
+          <span>TRAVEL</span>
+        </div>
         <label class="passport-field" for="student-name">
           여행자 이름
           <input id="student-name" name="student-name" type="text" maxlength="40"
@@ -378,6 +429,13 @@ APP_HTML = r"""
   </section>
 
   <div id="game-screen" class="hidden">
+  <section class="traveler-banner" aria-label="여행자 환영 인사">
+    <div class="traveler-banner-copy">
+      <strong id="traveler-welcome">즐거운 여행을 준비해요!</strong>
+      <span id="traveler-mission">이름을 확인하고 캐리어에 짐을 담아 봐요.</span>
+    </div>
+    <div class="traveler-badge" aria-hidden="true">🧳</div>
+  </section>
   <section class="panel">
     <div class="target-row">
       <div>
@@ -438,12 +496,12 @@ APP_HTML = r"""
 
   <section class="panel">
     <h2>⚖️ 무게 확인</h2>
-    <div class="stats" style="margin-top:12px">
-      <div class="stat"><span class="stat-label">현재 캐리어 무게</span><strong id="current-weight" class="stat-value">0.0 kg</strong></div>
-      <div class="stat"><span class="stat-label">목표 무게</span><strong id="target-weight" class="stat-value">5.0 kg</strong></div>
+    <div class="stat" style="max-width:260px;margin:12px auto 0">
+      <span class="stat-label">목표 무게</span>
+      <strong id="target-weight" class="stat-value">5.0 kg</strong>
     </div>
-    <div class="progress-track" aria-label="목표 무게 진행 정도"><div id="progress-bar" class="progress-bar"></div></div>
-    <p id="feedback" class="feedback near" role="status"></p>
+    <p id="feedback" class="feedback near" role="status">짐을 다 챙겼으면 확인하기를 눌러 정답인지 살펴보세요!</p>
+    <button id="check-answer" class="check-answer-button" type="button" onclick="checkAnswer()">✅ 목표 무게 확인하기</button>
     <details id="answer-box">
       <summary>💡 정답 조합 보기</summary>
       <p id="answer" class="answer"></p>
@@ -466,6 +524,18 @@ APP_HTML = r"""
         <strong id="certificate-weight"></strong>
       </div>
       <p class="certificate-signoff">즐겁고 안전한 여행 되세요! ✈️</p>
+    </section>
+  </div>
+  <div id="check-modal" class="check-modal hidden" role="dialog"
+       aria-modal="true" aria-labelledby="check-title">
+    <section id="check-card" class="check-card">
+      <p id="check-icon" class="check-icon" aria-hidden="true">🧮</p>
+      <h2 id="check-title">정답인지 확인해 볼까요?</h2>
+      <p id="check-message" class="check-message"></p>
+      <div class="check-actions">
+        <button class="check-dismiss" type="button" onclick="closeCheckModal()">다시 생각해 볼래요</button>
+        <button id="view-certificate" class="check-certificate hidden" type="button" onclick="viewCertificate()">인증서 보기</button>
+      </div>
     </section>
   </div>
   <div id="overweight-modal" class="warning-modal hidden" role="alertdialog"
@@ -566,7 +636,6 @@ let dragging = null;
 let selectedSuitcase = null;
 let selectedDestination = null;
 let studentName = "";
-let lastCertificateSignature = "";
 let wasOverweight = false;
 let overweightTimer = null;
 let conveyorPointerId = null;
@@ -799,6 +868,10 @@ function startPacking(event) {
     return;
   }
   nameInput.setCustomValidity("");
+  document.getElementById("traveler-welcome").textContent =
+    `✨ ${studentName} 친구의 여행 짐싸기 ✨`;
+  document.getElementById("traveler-mission").textContent =
+    `${DESTINATIONS[selectedDestination].icon} ${DESTINATIONS[selectedDestination].city} 여행을 위해 캐리어를 준비해 봐요!`;
   document.getElementById("passport-screen").classList.add("hidden");
   document.getElementById("game-screen").classList.remove("hidden");
   draw();
@@ -815,6 +888,56 @@ function closeCertificate() {
 
 function closeCertificateFromBackdrop(event) {
   if (event.target === event.currentTarget) closeCertificate();
+}
+
+function closeCheckModal() {
+  document.getElementById("check-modal").classList.add("hidden");
+}
+
+function showCheckModal(isMatch) {
+  const card = document.getElementById("check-card");
+  const certificateButton = document.getElementById("view-certificate");
+  card.classList.toggle("success", isMatch);
+  document.getElementById("check-icon").textContent = isMatch ? "🎉" : "🤔";
+  document.getElementById("check-title").textContent =
+    isMatch ? "정답이에요!" : "아직 목표 무게와 달라요";
+  document.getElementById("check-message").textContent =
+    isMatch
+      ? `${studentName} 친구가 목표 무게에 딱 맞는 짐을 챙겼어요!`
+      : "괜찮아요. 물건을 빼거나 더 담은 뒤 다시 계산하고 확인해 보세요.";
+  certificateButton.classList.toggle("hidden", !isMatch);
+  document.querySelector("#check-card .check-dismiss").textContent =
+    isMatch ? "다시 짐 보기" : "다시 생각해 볼래요";
+  document.getElementById("check-modal").classList.remove("hidden");
+}
+
+function checkAnswer() {
+  const target = currentTarget();
+  const total = bag.reduce((sum, id) => sum + ITEMS[id].weight, 0);
+  if (!bag.length) {
+    showCheckModal(false);
+    document.getElementById("check-message").textContent =
+      "아직 캐리어에 아무 짐도 없어요. 물건을 담고 확인해 보세요.";
+    return;
+  }
+  showCheckModal(target === total);
+}
+
+function viewCertificate() {
+  closeCheckModal();
+  const target = currentTarget();
+  const total = bag.reduce((sum, id) => sum + ITEMS[id].weight, 0);
+  document.getElementById("packed-items").innerHTML = bag.map(id => `
+    <li><span>✅ ${ITEMS[id].name}</span><strong>${weightText(ITEMS[id].weight)}</strong></li>
+  `).join("");
+  document.getElementById("certificate-weight").textContent = weightText(total);
+  document.getElementById("certificate-title").textContent =
+    `여행자 ${studentName}의 짐 인증서`;
+  document.getElementById("certificate-destination").textContent =
+    `✈️ 여행지: ${DESTINATIONS[selectedDestination].city}, ${DESTINATIONS[selectedDestination].country}`;
+  document.getElementById("certificate-date").textContent =
+    new Date().toLocaleDateString("ko-KR", { year: "numeric", month: "long", day: "numeric" });
+  document.getElementById("certificate-modal").classList.remove("hidden");
 }
 
 function renderItems() {
@@ -872,7 +995,6 @@ function currentTarget() {
 function updateDisplay(itemAdded = false) {
   const target = currentTarget();
   const total = bag.reduce((sum, id) => sum + ITEMS[id].weight, 0);
-  const isMatch = target === total;
   const isOverweight = total > target;
   if (isOverweight && (!wasOverweight || itemAdded)) showOverweightWarning();
   else if (!isOverweight && wasOverweight) closeOverweightWarning();
@@ -884,39 +1006,10 @@ function updateDisplay(itemAdded = false) {
       : `내가 정한 목표는 ${weightText(target)}예요. 물건을 골라 담아 보세요!`;
   document.getElementById("destination-banner").textContent =
     `✈️ 여행지: ${DESTINATIONS[selectedDestination].city}, ${DESTINATIONS[selectedDestination].country}`;
-  document.getElementById("current-weight").textContent = weightText(total);
   document.getElementById("target-weight").textContent = weightText(target);
-  const progress = target ? Math.min(total / target, 1) * 100 : (total === 0 ? 100 : 0);
-  document.getElementById("progress-bar").style.width = `${progress}%`;
-  const feedback = document.getElementById("feedback");
-  if (isMatch) {
-    feedback.className = "feedback good";
-    feedback.textContent = "🎉 딱 맞췄어요! 소수의 덧셈과 뺄셈 실력이 최고예요!";
-  } else {
-    feedback.className = "feedback near";
-    feedback.textContent = "현재 무게와 목표 무게를 비교하며 스스로 계산해 보세요!";
-  }
-
-  const completed = isMatch && bag.length > 0;
-  if (completed) {
-    const signature = `${selectedDestination}:${mode}:${challengeIndex}:${target}:${bag.join(",")}`;
-    if (signature !== lastCertificateSignature) {
-      document.getElementById("packed-items").innerHTML = bag.map(id => `
-        <li><span>✅ ${ITEMS[id].name}</span><strong>${weightText(ITEMS[id].weight)}</strong></li>
-      `).join("");
-      document.getElementById("certificate-weight").textContent = weightText(total);
-      document.getElementById("certificate-title").textContent =
-        `여행자 ${studentName}의 짐 인증서`;
-      document.getElementById("certificate-destination").textContent =
-        `✈️ 여행지: ${DESTINATIONS[selectedDestination].city}, ${DESTINATIONS[selectedDestination].country}`;
-      document.getElementById("certificate-date").textContent =
-        new Date().toLocaleDateString("ko-KR", { year: "numeric", month: "long", day: "numeric" });
-      document.getElementById("certificate-modal").classList.remove("hidden");
-      lastCertificateSignature = signature;
-    }
-  } else {
-    lastCertificateSignature = "";
-  }
+  document.getElementById("feedback").className = "feedback near";
+  document.getElementById("feedback").textContent =
+    "짐을 다 챙겼으면 확인하기를 눌러 정답인지 살펴보세요!";
 
   document.getElementById("answer-box").classList.toggle("hidden", mode !== "challenge");
   if (mode === "challenge") {
@@ -978,7 +1071,6 @@ function newChallenge() {
     }
   }
   bag = [];
-  lastCertificateSignature = "";
   closeCertificate();
   closeOverweightWarning();
   wasOverweight = false;
@@ -992,6 +1084,8 @@ function newChallenge() {
 
   selectedSuitcase = null;
   selectedDestination = null;
+  studentName = "";
+  document.getElementById("student-name").value = "";
   document.getElementById("game-screen").classList.add("hidden");
   document.getElementById("suitcase-picker").classList.remove("hidden");
   document.getElementById("music-status").textContent = musicEnabled
@@ -1056,6 +1150,9 @@ function stopConveyorDrag(event) {
 document.getElementById("custom-target").addEventListener("input", () => updateDisplay());
 document.getElementById("student-name").addEventListener("input", event => {
   event.currentTarget.setCustomValidity("");
+  const previewName = event.currentTarget.value.trim();
+  document.getElementById("passport-name-preview").textContent =
+    previewName ? `여권 소지자 · ${previewName}` : "여행자 이름을 작성해 주세요";
 });
 document.getElementById("item-grid").addEventListener("dragover", event => event.preventDefault());
 document.getElementById("item-grid").addEventListener("drop", dropOnTray);
@@ -1065,6 +1162,7 @@ document.getElementById("item-grid").addEventListener("pointerup", stopConveyorD
 document.getElementById("item-grid").addEventListener("pointercancel", stopConveyorDrag);
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") closeCertificate();
+  if (event.key === "Escape") closeCheckModal();
 });
 renderSuitcaseOptions();
 renderDestinationOptions();
