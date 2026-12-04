@@ -14,7 +14,6 @@ ITEMS = {
     "towel": {"name": "수건", "weight": 5, "color": "#cdb4db"},
     "bottle": {"name": "물병", "weight": 10, "color": "#90dbf4"},
     "camera": {"name": "카메라", "weight": 9, "color": "#adb5bd"},
-    "snack": {"name": "간식", "weight": 4, "color": "#ffc8a2"},
     "hat": {"name": "모자", "weight": 3, "color": "#f4a261"},
     "charger": {"name": "충전기", "weight": 3, "color": "#c3aed6"},
     "umbrella": {"name": "우산", "weight": 8, "color": "#90be6d"},
@@ -35,7 +34,6 @@ ITEMS = {
     "notebook": {"name": "여행 노트", "weight": 8, "color": "#caffbf"},
     "sandwich": {"name": "샌드위치", "weight": 5, "color": "#ffc9c9"},
     "apple": {"name": "사과", "weight": 3, "color": "#ffadad"},
-    "candy": {"name": "사탕", "weight": 2, "color": "#ffccf9"},
     "fan": {"name": "휴대용 선풍기", "weight": 11, "color": "#bde0fe"},
     "beachball": {"name": "비치볼", "weight": 15, "color": "#ffca8a"},
     "guidebook": {"name": "여행 책자", "weight": 18, "color": "#bdb2ff"},
@@ -222,7 +220,7 @@ APP_HTML = r"""
   }
   .conveyor-track {
     position: relative; z-index: 1; display: flex; width: max-content;
-    animation: conveyor-move 44s linear infinite;
+    animation: conveyor-move 64s linear infinite;
   }
   .conveyor-group { display: flex; flex: 0 0 auto; gap: 10px; padding-right: 10px; }
   @keyframes conveyor-move { to { transform: translateX(-50%); } }
@@ -729,7 +727,33 @@ const ITEM_ART = {
   tablet: '<rect x="23" y="10" width="56" height="66" rx="8" fill="#596273" stroke="#303744" stroke-width="4"/><rect x="29" y="17" width="44" height="51" rx="3" fill="#9be0ef"/><circle cx="51" cy="72" r="2" fill="#fff"/>',
   teddy: '<circle cx="31" cy="24" r="12" fill="#d9a679" stroke="#76543d" stroke-width="4"/><circle cx="71" cy="24" r="12" fill="#d9a679" stroke="#76543d" stroke-width="4"/><circle cx="51" cy="39" r="27" fill="#e8bd92" stroke="#76543d" stroke-width="4"/><ellipse cx="51" cy="48" rx="14" ry="10" fill="#f7e0c3"/><circle cx="42" cy="37" r="3" fill="#3c3028"/><circle cx="60" cy="37" r="3" fill="#3c3028"/><path d="M48 47q3-4 6 0-3 5-6 0z" fill="#79513a"/><path d="M32 63q19 17 38 0v13H32z" fill="#d9a679" stroke="#76543d" stroke-width="3"/>',
   headphones: '<path d="M23 48V37q0-29 28-29t28 29v11" fill="none" stroke="#514d63" stroke-width="8" stroke-linecap="round"/><rect x="15" y="41" width="19" height="29" rx="8" fill="#b8b8d1" stroke="#514d63" stroke-width="4"/><rect x="66" y="41" width="19" height="29" rx="8" fill="#b8b8d1" stroke="#514d63" stroke-width="4"/>',
-  sunglasses: '<path d="M14 30h32l-3 24q-2 9-13 9T17 53zm40 0h32l-3 23q-2 10-13 10T57 54zM46 37h8m-40-7-5-5m68 5 5-5" fill="#596273" stroke="#353b48" stroke-width="4" stroke-linejoin="round"/><path d="M21 36h18m26 0h18" stroke="#a9e3f2" stroke-width="4"/>'
+  sunglasses: '<path d="M14 30h32l-3 24q-2 9-13 9T17 53zm40 0h32l-3 23q-2 10-13 10T57 54zM46 37h8m-40-7-5-5m68 5 5-5" fill="#596273" stroke="#353b48" stroke-width="4" stroke-linejoin="round"/><path d="M21 36h18m26 0h18" stroke="#a9e3f2" stroke-width="4"/>',
+  socks: '<path d="M22 14h25v31q0 18-15 25H18q-7-4-2-11l14-12V14z" fill="#fff0d6" stroke="#746c79" stroke-width="4"/><path d="M53 14h25v31q0 18-15 25H49q-7-4-2-11l14-12V14z" fill="#ffd6a5" stroke="#746c79" stroke-width="4"/><path d="M22 27h25M53 27h25" stroke="#c58aa2" stroke-width="4"/>',
+  shirt_dry: '<path d="M31 20l17-8 17 8 17 12-9 15-10-7v31H35V40l-10 7-9-15z" fill="#9bf6d5" stroke="#467e70" stroke-width="4" stroke-linejoin="round"/><path d="M40 14q10 13 16 0" fill="none" stroke="#fff" stroke-width="4"/>',
+  shampoo: '<rect x="25" y="27" width="50" height="44" rx="10" fill="#caf0f8" stroke="#5a8d9a" stroke-width="4"/><rect x="38" y="16" width="24" height="14" rx="4" fill="#87c8d8" stroke="#5a8d9a" stroke-width="4"/><path d="M43 49h14m-14 9h14" stroke="#fff" stroke-width="4" stroke-linecap="round"/>',
+  sunscreen: '<rect x="29" y="17" width="42" height="54" rx="7" fill="#ffe066" stroke="#9a7631" stroke-width="4"/><rect x="39" y="9" width="22" height="11" rx="3" fill="#fff4a8" stroke="#9a7631" stroke-width="4"/><circle cx="50" cy="48" r="10" fill="#ff9f43"/><path d="M50 34v28M36 48h28" stroke="#fff" stroke-width="3"/>',
+  washbag: '<rect x="18" y="27" width="64" height="43" rx="12" fill="#e4c1f9" stroke="#7c6591" stroke-width="4"/><path d="M34 27q5-16 16-16t16 16" fill="none" stroke="#7c6591" stroke-width="5"/><circle cx="50" cy="48" r="7" fill="#fff"/><path d="M50 44v8m-4-4h8" stroke="#b070c7" stroke-width="3"/>',
+  passport: '<rect x="22" y="12" width="56" height="58" rx="8" fill="#6da5d9" stroke="#3e668b" stroke-width="4"/><circle cx="50" cy="39" r="13" fill="none" stroke="#fff" stroke-width="3"/><path d="M37 39h26M50 26q8 13 0 26M50 26q-8 13 0 26" fill="none" stroke="#fff" stroke-width="2"/><text x="50" y="64" text-anchor="middle" fill="#fff" font-size="8" font-weight="900">PASSPORT</text>',
+  notebook: '<rect x="20" y="15" width="60" height="54" rx="5" fill="#caffbf" stroke="#5d7f57" stroke-width="4"/><path d="M32 15v54M40 28h27M40 39h27M40 50h19" stroke="#7a9c73" stroke-width="3"/><circle cx="26" cy="28" r="2" fill="#5d7f57"/>',
+  sandwich: '<path d="M17 54q33-43 66 0l-8 14H25z" fill="#ffc9c9" stroke="#96624e" stroke-width="4" stroke-linejoin="round"/><path d="M25 54q25-27 50 0" fill="#fff1b8" stroke="#96624e" stroke-width="3"/><path d="M33 49l12 8m10-14 12 12" stroke="#77a85b" stroke-width="4"/>',
+  apple: '<path d="M50 28q-16-15-30 1-9 15 7 35 10 11 23 5 13 6 23-5 16-20 7-35-14-16-30-1z" fill="#ff6b6b" stroke="#9a4141" stroke-width="4"/><path d="M50 29q2-13 14-16" fill="none" stroke="#6b4d31" stroke-width="5" stroke-linecap="round"/><path d="M61 16q10-7 17 3-10 7-17-3z" fill="#76b852" stroke="#4e7739" stroke-width="3"/>',
+  fan: '<circle cx="50" cy="44" r="18" fill="#bde0fe" stroke="#5a7790" stroke-width="4"/><circle cx="50" cy="44" r="5" fill="#fff" stroke="#5a7790" stroke-width="3"/><path d="M50 26q16 2 6 13-11 1-6-13zm17 24q-5 15-15 1 5-10 15-1zm-34 0q-15-6-5-16 9 6 5 16z" fill="#7ba7d9"/><path d="M50 62v12h21" stroke="#5a7790" stroke-width="5" stroke-linecap="round"/>',
+  beachball: '<circle cx="50" cy="44" r="28" fill="#fff5d6" stroke="#8a6d55" stroke-width="4"/><path d="M50 16q-14 14 0 28 14-14 0-28zM22 44q14-14 28 0-14 14-28 0zm56 0Q64 30 50 44q14 14 28 0z" fill="#ff9f68"/><path d="M50 72q-18 0-18-10" fill="none" stroke="#70b7d8" stroke-width="8"/>',
+  guidebook: '<rect x="18" y="16" width="64" height="56" rx="6" fill="#bdb2ff" stroke="#655f91" stroke-width="4"/><path d="M50 16v56M28 28h14M28 38h14M58 28h14M58 38h14" stroke="#fff" stroke-width="3"/><circle cx="50" cy="57" r="7" fill="#f6c85f"/>',
+  swimwear: '<path d="M28 18h44l-5 25H33z" fill="#ffafcc" stroke="#a45c78" stroke-width="4"/><path d="M33 43h34l-8 30H41z" fill="#ff7fab" stroke="#a45c78" stroke-width="4"/><path d="M50 43v30" stroke="#ffd6e6" stroke-width="3"/>',
+  flask: '<path d="M38 14h24v9l8 10v31q0 8-8 8H38q-8 0-8-8V33l8-10z" fill="#a0c4ff" stroke="#5c7394" stroke-width="4"/><rect x="36" y="8" width="28" height="10" rx="4" fill="#6f8ba9" stroke="#4d6078" stroke-width="3"/><path d="M30 48h40" stroke="#fff" stroke-width="4"/>',
+  firstaid: '<rect x="16" y="23" width="68" height="48" rx="9" fill="#fff" stroke="#c56b7c" stroke-width="4"/><rect x="39" y="14" width="22" height="12" rx="4" fill="#ffb3c1" stroke="#c56b7c" stroke-width="3"/><path d="M50 34v25M38 46h24" stroke="#f04f67" stroke-width="9"/>',
+  powerbank: '<rect x="20" y="20" width="60" height="43" rx="8" fill="#b9fbc0" stroke="#5d8c67" stroke-width="4"/><circle cx="68" cy="42" r="5" fill="#fff"/><path d="M28 50h22" stroke="#6b9e76" stroke-width="4" stroke-linecap="round"/>',
+  earbuds: '<path d="M31 43V26q0-13 10-13t10 13v17" fill="none" stroke="#7b6da8" stroke-width="5"/><rect x="22" y="38" width="18" height="28" rx="9" fill="#c5b9ff" stroke="#7b6da8" stroke-width="4"/><rect x="62" y="38" width="18" height="28" rx="9" fill="#c5b9ff" stroke="#7b6da8" stroke-width="4"/><path d="M40 57h20" stroke="#7b6da8" stroke-width="4" stroke-linecap="round"/>',
+  watch: '<rect x="39" y="25" width="22" height="30" rx="7" fill="#a5d8ff" stroke="#55758d" stroke-width="4"/><path d="M43 25V12h14v13m-14 30v15h14V55" fill="#d9efff" stroke="#55758d" stroke-width="4"/><path d="M50 34v10l7 4" stroke="#55758d" stroke-width="3" stroke-linecap="round"/>',
+  keys: '<circle cx="31" cy="42" r="15" fill="#d8d8d8" stroke="#777" stroke-width="4"/><circle cx="31" cy="42" r="6" fill="#fff" stroke="#777" stroke-width="3"/><path d="M44 42h34v10H67v10H57V52H44z" fill="#d8d8d8" stroke="#777" stroke-width="4" stroke-linejoin="round"/>',
+  slippers: '<path d="M12 47q10-10 27-7 12 2 15 14-4 10-25 10H16q-9-3-4-17zm74 0q-10-10-27-7-12 2-15 14 4 10 25 10h13q9-3 4-17z" fill="#ffddd2" stroke="#a97868" stroke-width="4"/>',
+  gloves: '<path d="M24 55V22q0-9 8-9t8 9v18-27q0-8 7-8t7 8v27-20q0-8 7-8t7 8v26-17q0-7 6-7t6 7v27q0 18-20 18H38q-14 0-14-16z" fill="#cce3de" stroke="#64847f" stroke-width="4"/>',
+  map: '<path d="M12 22l25-8 26 8 25-8v48l-25 8-26-8-25 8z" fill="#fff1a8" stroke="#8a7a49" stroke-width="4"/><path d="M37 14v48m26-40v48" stroke="#fff" stroke-width="3"/><path d="M57 30q-10 12 0 23 10-11 0-23z" fill="#e56b6b"/>',
+  perfume: '<rect x="35" y="29" width="30" height="43" rx="7" fill="#d0bdf4" stroke="#79659a" stroke-width="4"/><rect x="41" y="19" width="18" height="12" rx="3" fill="#fff" stroke="#79659a" stroke-width="4"/><path d="M50 36v28m-10-18h20" stroke="#fff" stroke-width="3"/>',
+  scarf: '<path d="M27 15q23 13 46 0l-5 30-18 10-18-10z" fill="#fec89a" stroke="#9d6b48" stroke-width="4"/><path d="M32 45l-5 27h16l7-27zm24 10 7 27h16l-13-34z" fill="#ffb77a" stroke="#9d6b48" stroke-width="4"/>',
+  raincoat: '<path d="M34 17l16-8 16 8 17 13-10 16-10-7v38H37V39l-10 7-10-16z" fill="#99d98c" stroke="#557c50" stroke-width="4" stroke-linejoin="round"/><path d="M50 10v67M42 38l8 7 8-7" fill="none" stroke="#dff5d5" stroke-width="4"/>',
+  binoculars: '<rect x="15" y="30" width="30" height="40" rx="10" fill="#7ea6d8" stroke="#46617f" stroke-width="4"/><rect x="55" y="30" width="30" height="40" rx="10" fill="#7ea6d8" stroke="#46617f" stroke-width="4"/><circle cx="30" cy="50" r="9" fill="#32485d"/><circle cx="70" cy="50" r="9" fill="#32485d"/><path d="M45 42h10" stroke="#46617f" stroke-width="6"/>'
 };
 
 let mode = "challenge";
