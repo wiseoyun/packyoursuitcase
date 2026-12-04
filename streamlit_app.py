@@ -129,6 +129,25 @@ APP_HTML = r"""
   .destination-banner { margin: 8px 0 0; color: #506f7f; font-weight: 800; }
   .start-journey { display: block; margin: 16px auto 0; color: #fff; background: #58a987; }
   .start-journey:disabled { color: #746c7c; background: #e8e2eb; cursor: not-allowed; }
+  .passport-card {
+    max-width: 620px; margin: 14px auto 0; padding: 22px;
+    border: 2px solid #d5bf82; border-radius: 20px;
+    background: linear-gradient(135deg, #fffdf2, #fff3d4);
+    box-shadow: 0 5px 0 #eadbb3;
+  }
+  .passport-summary {
+    display: grid; gap: 7px; margin: 16px 0; padding: 13px;
+    border-radius: 13px; background: rgba(255, 255, 255, .75);
+    font-weight: 800;
+  }
+  .passport-field { display: grid; gap: 7px; font-weight: 800; }
+  .passport-field input {
+    width: 100%; padding: 11px 12px; border: 2px solid #d8c99f;
+    border-radius: 12px; font: inherit;
+  }
+  .passport-actions { display: flex; justify-content: center; gap: 10px; margin-top: 16px; }
+  .passport-back { color: #625a69; background: #eee9f2; }
+  .passport-submit { color: #fff; background: #58a987; }
   .game-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
   h2 { margin: 0 0 4px; font-size: 21px; }
   .hint { margin: 0 0 13px; color: #756c80; font-size: 14px; }
@@ -301,6 +320,7 @@ APP_HTML = r"""
     .destination-option { padding: 8px 6px; }
     .suitcase-option { padding: 8px 4px; font-size: 12px; }
     .suitcase-option-art { width: 62px; height: 48px; }
+    .passport-actions { flex-direction: column-reverse; }
     .game-grid { grid-template-columns: 1fr; }
     .panel { padding: 14px; }
   }
@@ -333,6 +353,28 @@ APP_HTML = r"""
     <button id="start-journey" class="start-journey" disabled>
       캐리어와 여행지를 골라 주세요
     </button>
+  </section>
+
+  <section id="passport-screen" class="panel hidden" aria-labelledby="passport-heading">
+    <h2 id="passport-heading">🛂 여행 여권을 만들어요!</h2>
+    <p class="hint">여권에 이름을 적으면 짐 싸기를 시작할 수 있어요.</p>
+    <div class="passport-card">
+      <form id="passport-form">
+        <label class="passport-field" for="student-name">
+          여행자 이름
+          <input id="student-name" name="student-name" type="text" maxlength="40"
+            autocomplete="name" placeholder="이름을 입력해 주세요" required>
+        </label>
+        <div class="passport-summary" aria-label="여행 정보">
+          <span id="passport-suitcase"></span>
+          <span id="passport-destination"></span>
+        </div>
+        <div class="passport-actions">
+          <button id="passport-back" class="passport-back" type="button">선택 화면으로 돌아가기</button>
+          <button class="passport-submit" type="submit">여권 만들고 짐 싸기 시작! ✈️</button>
+        </div>
+      </form>
+    </div>
   </section>
 
   <div id="game-screen" class="hidden">
@@ -523,6 +565,7 @@ let bag = [];
 let dragging = null;
 let selectedSuitcase = null;
 let selectedDestination = null;
+let studentName = "";
 let lastCertificateSignature = "";
 let wasOverweight = false;
 let overweightTimer = null;
@@ -738,8 +781,32 @@ function selectDestination(index) {
 function startJourney() {
   if (selectedSuitcase === null || selectedDestination === null) return;
   document.getElementById("suitcase-picker").classList.add("hidden");
+  document.getElementById("passport-suitcase").textContent =
+    `🧳 캐리어: ${SUITCASES[selectedSuitcase].name}`;
+  document.getElementById("passport-destination").textContent =
+    `✈️ 여행지: ${DESTINATIONS[selectedDestination].city}, ${DESTINATIONS[selectedDestination].country}`;
+  document.getElementById("passport-screen").classList.remove("hidden");
+  document.getElementById("student-name").focus();
+}
+
+function startPacking(event) {
+  event.preventDefault();
+  const nameInput = document.getElementById("student-name");
+  studentName = nameInput.value.trim();
+  if (!studentName) {
+    nameInput.setCustomValidity("이름을 입력해 주세요.");
+    nameInput.reportValidity();
+    return;
+  }
+  nameInput.setCustomValidity("");
+  document.getElementById("passport-screen").classList.add("hidden");
   document.getElementById("game-screen").classList.remove("hidden");
   draw();
+}
+
+function returnToSelection() {
+  document.getElementById("passport-screen").classList.add("hidden");
+  document.getElementById("suitcase-picker").classList.remove("hidden");
 }
 
 function closeCertificate() {
@@ -838,6 +905,8 @@ function updateDisplay(itemAdded = false) {
         <li><span>✅ ${ITEMS[id].name}</span><strong>${weightText(ITEMS[id].weight)}</strong></li>
       `).join("");
       document.getElementById("certificate-weight").textContent = weightText(total);
+      document.getElementById("certificate-title").textContent =
+        `여행자 ${studentName}의 짐 인증서`;
       document.getElementById("certificate-destination").textContent =
         `✈️ 여행지: ${DESTINATIONS[selectedDestination].city}, ${DESTINATIONS[selectedDestination].country}`;
       document.getElementById("certificate-date").textContent =
@@ -985,6 +1054,9 @@ function stopConveyorDrag(event) {
 }
 
 document.getElementById("custom-target").addEventListener("input", () => updateDisplay());
+document.getElementById("student-name").addEventListener("input", event => {
+  event.currentTarget.setCustomValidity("");
+});
 document.getElementById("item-grid").addEventListener("dragover", event => event.preventDefault());
 document.getElementById("item-grid").addEventListener("drop", dropOnTray);
 document.getElementById("item-grid").addEventListener("pointerdown", startConveyorDrag);
@@ -1007,6 +1079,8 @@ document.getElementById("destination-options").addEventListener("click", event =
   if (option) selectDestination(Number(option.dataset.destinationIndex));
 });
 document.getElementById("start-journey").addEventListener("click", startJourney);
+document.getElementById("passport-form").addEventListener("submit", startPacking);
+document.getElementById("passport-back").addEventListener("click", returnToSelection);
 document.getElementById("music-toggle").addEventListener("click", toggleMusic);
 document.getElementById("warning-dismiss").addEventListener("click", closeOverweightWarning);
 </script>
