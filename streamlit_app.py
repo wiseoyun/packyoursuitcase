@@ -4,27 +4,35 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 
-st.set_page_config(page_title="꼬마 여행단의 캐리어 챌린지", page_icon="🧳")
+st.set_page_config(page_title="꼬마 여행단의 캐리어 챌린지", page_icon="🧳", layout="wide")
 
 ITEMS = {
-    "book": {"name": "책", "weight": 4, "color": "#ffd166"},
-    "shirt": {"name": "티셔츠", "weight": 3, "color": "#ff8fab"},
-    "pants": {"name": "바지", "weight": 5, "color": "#8ecae6"},
-    "shoes": {"name": "운동화", "weight": 8, "color": "#b8e0a5"},
-    "towel": {"name": "수건", "weight": 2, "color": "#cdb4db"},
-    "bottle": {"name": "물병", "weight": 6, "color": "#90dbf4"},
-    "camera": {"name": "카메라", "weight": 7, "color": "#adb5bd"},
-    "snack": {"name": "간식", "weight": 2, "color": "#ffc8a2"},
-    "hat": {"name": "모자", "weight": 1, "color": "#f4a261"},
-    "charger": {"name": "충전기", "weight": 2, "color": "#c3aed6"},
-    "umbrella": {"name": "우산", "weight": 4, "color": "#90be6d"},
+    "book": {"name": "책", "weight": 7, "color": "#ffd166"},
+    "shirt": {"name": "티셔츠", "weight": 8, "color": "#ff8fab"},
+    "pants": {"name": "바지", "weight": 12, "color": "#8ecae6"},
+    "shoes": {"name": "운동화", "weight": 16, "color": "#b8e0a5"},
+    "towel": {"name": "수건", "weight": 5, "color": "#cdb4db"},
+    "bottle": {"name": "물병", "weight": 10, "color": "#90dbf4"},
+    "camera": {"name": "카메라", "weight": 9, "color": "#adb5bd"},
+    "snack": {"name": "간식", "weight": 4, "color": "#ffc8a2"},
+    "hat": {"name": "모자", "weight": 3, "color": "#f4a261"},
+    "charger": {"name": "충전기", "weight": 3, "color": "#c3aed6"},
+    "umbrella": {"name": "우산", "weight": 8, "color": "#90be6d"},
+    "backpack": {"name": "배낭", "weight": 25, "color": "#f4a261"},
+    "coat": {"name": "겨울 외투", "weight": 21, "color": "#9db4d8"},
+    "toiletry": {"name": "세면도구", "weight": 12, "color": "#a8dadc"},
+    "pajamas": {"name": "잠옷", "weight": 11, "color": "#cdb4db"},
+    "tablet": {"name": "태블릿", "weight": 6, "color": "#adb5bd"},
+    "teddy": {"name": "곰 인형", "weight": 14, "color": "#d9a679"},
+    "headphones": {"name": "헤드폰", "weight": 4, "color": "#b8b8d1"},
+    "sunglasses": {"name": "선글라스", "weight": 2, "color": "#f6bd60"},
 }
 
 CHALLENGES = [
-    {"target": 12, "items": ["book", "shirt", "pants"]},
-    {"target": 15, "items": ["shoes", "book", "towel", "hat"]},
-    {"target": 18, "items": ["camera", "pants", "umbrella", "snack"]},
-    {"target": 22, "items": ["shoes", "bottle", "book", "snack", "charger"]},
+    {"target": 50, "items": ["coat", "pants", "bottle", "book"]},
+    {"target": 70, "items": ["backpack", "coat", "shoes", "umbrella"]},
+    {"target": 83, "items": ["backpack", "coat", "shoes", "pants", "tablet", "hat"]},
+    {"target": 65, "items": ["backpack", "shoes", "pants", "bottle", "sunglasses"]},
 ]
 
 APP_HTML = r"""
@@ -38,14 +46,15 @@ APP_HTML = r"""
   body {
     margin: 0;
     color: #332b44;
-    background: #fffaf3;
+    background: linear-gradient(180deg, #d8efff 0%, #f5fbff 48%, #dce5ed 48%, #cbd6df 100%);
     font-family: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   }
-  .app { max-width: 1080px; margin: 0 auto; padding: 18px 18px 26px; }
+  .app { max-width: 1440px; margin: 0 auto; padding: 24px 26px 34px; }
   .hero {
+    position: relative; overflow: hidden;
     display: flex; align-items: center; gap: 18px; padding: 20px 24px;
     border: 2px solid #f4d9b8; border-radius: 25px;
-    background: linear-gradient(110deg, #fff1d6, #ffe9f0);
+    background: linear-gradient(110deg, #eff9ff, #fff4df 68%, #ffe9f0);
   }
   .hero-badge {
     display: grid; flex: 0 0 76px; height: 76px; place-items: center;
@@ -54,6 +63,17 @@ APP_HTML = r"""
   }
   h1 { margin: 0 0 6px; font-size: clamp(24px, 4vw, 34px); }
   .hero p { margin: 0; color: #665c75; line-height: 1.5; }
+  .airport-decor { display: flex; align-items: center; gap: 14px; margin-left: auto; }
+  .hero-plane { font-size: 55px; }
+  .music-control { margin-left: auto; color: #fff; background: #627da4; white-space: nowrap; }
+  .music-control[aria-pressed="false"] { color: #514d63; background: #e6e1ea; }
+  .music-status { margin: 0; color: #506f7f; font-size: 12px; font-weight: 700; }
+  .departure-board {
+    padding: 10px 13px; border: 3px solid #514d63; border-radius: 9px;
+    color: #e9f4b4; background: #343247; font-size: 12px; font-weight: 900;
+    letter-spacing: .08em; white-space: nowrap;
+  }
+  .departure-board strong { display: block; margin-top: 4px; color: #fff; font-size: 15px; }
   .panel {
     margin-top: 16px; padding: 18px; border: 2px solid #eee4d8;
     border-radius: 22px; background: #fff;
@@ -76,16 +96,61 @@ APP_HTML = r"""
     border-radius: 12px; font: inherit; font-weight: 700;
   }
   .problem-copy { margin: 14px 0 0; font-size: 18px; font-weight: 700; }
+  .suitcase-options {
+    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px; margin-top: 14px;
+  }
+  .suitcase-option {
+    display: flex; min-width: 0; flex-direction: column; align-items: center;
+    gap: 7px; padding: 10px 6px; border: 2px solid #eee4d8;
+    background: #fffdf9; font-size: 13px;
+  }
+  .suitcase-option.selected { border-color: #8067c7; background: #f4efff; box-shadow: 0 3px 0 #d9cdef; }
+  .suitcase-option-art {
+    position: relative; display: grid; width: 76px; height: 56px; place-items: center;
+    border-radius: 12px; background: #f5f1fb;
+  }
+  .suitcase-option-art svg { width: 64px; height: 48px; }
+  .suitcase-motif { position: absolute; right: 12px; bottom: 8px; font-size: 15px; }
+  .destination-heading { margin-top: 20px; }
+  .destination-options {
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 9px; margin-top: 10px;
+  }
+  .destination-option {
+    display: flex; min-width: 0; align-items: center; gap: 8px;
+    padding: 10px; border: 2px solid #e4e9ef; background: #f8fbff;
+    text-align: left;
+  }
+  .destination-option.selected { border-color: #58a987; background: #eaf8f1; box-shadow: 0 3px 0 #c9e8d8; }
+  .destination-flag { font-size: 23px; }
+  .destination-name { display: block; font-size: 13px; font-weight: 900; }
+  .destination-country { display: block; margin-top: 2px; color: #756c80; font-size: 11px; }
+  .destination-banner { margin: 8px 0 0; color: #506f7f; font-weight: 800; }
+  .start-journey { display: block; margin: 16px auto 0; color: #fff; background: #58a987; }
+  .start-journey:disabled { color: #746c7c; background: #e8e2eb; cursor: not-allowed; }
   .game-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
   h2 { margin: 0 0 4px; font-size: 21px; }
   .hint { margin: 0 0 13px; color: #756c80; font-size: 14px; }
   .conveyor-window {
-    position: relative; overflow: hidden; padding: 8px 0 18px;
-    border-radius: 15px; background: #fffaf3;
+    position: relative; min-height: 205px; overflow: hidden; padding: 36px 0 20px;
+    border: 2px solid #b7c8d6; border-radius: 15px;
+    cursor: grab; touch-action: pan-y; user-select: none;
+    background:
+      linear-gradient(180deg, transparent 0 72%, rgba(126, 151, 169, .45) 72% 75%, #cbd6df 75%),
+      repeating-linear-gradient(90deg, transparent 0 102px, rgba(255, 255, 255, .86) 102px 108px),
+      linear-gradient(180deg, #9bd4f5 0%, #eaf8ff 72%, #dce8f0 72%);
+  }
+  .conveyor-window.dragging { cursor: grabbing; }
+  .conveyor-window::before {
+    position: absolute; top: 7px; left: 10px; padding: 4px 8px;
+    border-radius: 5px; color: #f9f4c8; background: #37445c;
+    content: "✈  AIRPORT · BAGGAGE CHECK-IN"; font-size: 10px;
+    font-weight: 900; letter-spacing: .06em;
   }
   .conveyor-track {
-    display: flex; width: max-content;
-    animation: conveyor-move 36s linear infinite;
+    position: relative; z-index: 1; display: flex; width: max-content;
+    animation: conveyor-move 52s linear infinite;
   }
   .conveyor-window:hover .conveyor-track { animation-play-state: paused; }
   .conveyor-group { display: flex; flex: 0 0 auto; gap: 10px; padding-right: 10px; }
@@ -97,11 +162,14 @@ APP_HTML = r"""
   }
   .item-card:active { cursor: grabbing; }
   .item-card:hover { border-color: #ffbd8b; transform: translateY(-2px); }
+  .item-card .add-button:disabled { background: #aaa1ad; cursor: not-allowed; }
   .conveyor-belt {
     position: absolute; right: 0; bottom: 0; left: 0; height: 15px;
     border: 2px solid #796c83; border-radius: 99px;
     background: repeating-linear-gradient(105deg, #c8bdcf 0 12px, #a99caf 12px 24px);
+    animation: belt-roll .7s linear infinite;
   }
+  @keyframes belt-roll { to { background-position: 24px 0; } }
   .conveyor-belt::before, .conveyor-belt::after {
     position: absolute; top: 2px; width: 7px; height: 7px;
     border-radius: 50%; background: #74677d; content: "";
@@ -117,24 +185,38 @@ APP_HTML = r"""
   .item-weight { display: block; margin-top: 2px; color: #766d7f; font-size: 12px; }
   .add-button { width: 100%; margin-top: 7px; padding: 7px 4px; border-radius: 10px; color: #fff; background: #58a987; font-size: 12px; }
   .suitcase-zone {
-    min-height: 270px; padding: 13px; border: 3px dashed #c9b5e5;
+    min-height: 340px; padding: 13px; border: 3px dashed #c9b5e5;
     border-radius: 20px; background: #fbf8ff; text-align: center;
     transition: background .15s, border-color .15s, transform .15s;
   }
-  .suitcase-zone.over { border-color: #ff9a76; background: #fff1e9; transform: scale(1.01); }
-  .suitcase-art { width: min(230px, 80%); height: 135px; }
-  .drop-hint { margin: 0 0 8px; color: #746785; font-size: 13px; font-weight: 700; }
-  .bag-items { display: flex; min-height: 55px; justify-content: center; align-content: flex-start; gap: 7px; flex-wrap: wrap; }
-  .bag-item {
-    display: flex; align-items: center; gap: 5px; padding: 5px 7px;
-    border: 1px solid #e8dff1; border-radius: 12px; background: #fff;
-    font-size: 12px; font-weight: 700; cursor: grab;
+  .suitcase-zone.over, .suitcase-zone.packing { border-color: #ff9a76; background: #fff1e9; transform: scale(1.01); }
+  .suitcase-visual { position: relative; width: min(390px, 100%); margin: 0 auto; }
+  .suitcase-art { display: block; width: 100%; height: auto; }
+  #suitcase-lid {
+    transform-box: view-box; transform-origin: 113px 56px;
+    transition: transform .24s ease;
   }
-  .bag-item svg { width: 28px; height: 25px; }
-  .remove-button { padding: 2px 6px; color: #fff; background: #e87979; font-size: 12px; }
-  .empty-bag { margin: 4px 0; color: #8b8195; font-size: 13px; }
+  .suitcase-zone.over #suitcase-lid,
+  .suitcase-zone.packing #suitcase-lid { transform: rotate(-24deg) translateY(-5px); }
+  .drop-hint {
+    position: absolute; top: 56%; right: 12%; left: 12%; z-index: 1;
+    margin: 0; color: #51486a; font-size: 13px; font-weight: 800;
+  }
+  .suitcase-zone:not(.empty) .drop-hint { display: none; }
+  .bag-items {
+    position: absolute; top: 53%; right: 17%; left: 17%; z-index: 2;
+    display: flex; height: 39%; justify-content: center; align-content: flex-start;
+    gap: 4px; overflow-y: auto; flex-wrap: wrap;
+  }
+  .bag-item {
+    display: flex; align-items: center; gap: 3px; padding: 2px 4px;
+    border: 1px solid #e8dff1; border-radius: 9px; background: rgba(255, 255, 255, .94);
+    font-size: 9px; font-weight: 700; cursor: grab;
+  }
+  .bag-item svg { width: 22px; height: 19px; }
+  .remove-button { padding: 1px 4px; color: #fff; background: #e87979; font-size: 10px; }
   .clear-button { margin-top: 10px; padding: 8px 12px; color: #6f6479; background: #eee9f2; font-size: 13px; }
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .stat { padding: 13px; border-radius: 16px; background: #f8f4fc; text-align: center; }
   .stat-label { display: block; color: #756a82; font-size: 13px; font-weight: 700; }
   .stat-value { display: block; margin-top: 4px; font-size: 23px; font-weight: 900; }
@@ -143,7 +225,67 @@ APP_HTML = r"""
   .feedback { margin: 14px 0 0; padding: 12px 14px; border-radius: 14px; font-weight: 800; }
   .feedback.good { color: #256c4b; background: #e5f8ec; }
   .feedback.near { color: #66528b; background: #f0eafe; }
-  .feedback.over { color: #9c5735; background: #fff0df; }
+  .certificate-modal {
+    position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center;
+    padding: 20px; background: rgba(35, 42, 59, .66); backdrop-filter: blur(4px);
+  }
+  .certificate {
+    position: relative; width: min(650px, 100%); max-height: calc(100vh - 40px);
+    overflow-y: auto; padding: 26px 20px 20px; border: 4px double #d6ad58;
+    border-radius: 20px; background: linear-gradient(135deg, #fffdf1, #fff5dc);
+    box-shadow: 0 18px 60px rgba(27, 31, 45, .32); text-align: center;
+    animation: certificate-pop .24s ease-out;
+  }
+  @keyframes certificate-pop { from { opacity: 0; transform: scale(.88); } to { opacity: 1; transform: scale(1); } }
+  .certificate-close {
+    position: absolute; top: 8px; right: 8px; width: 36px; height: 36px;
+    padding: 0; border-radius: 50%; color: #614c2a; background: #f1e4c5;
+    font-size: 24px; line-height: 1;
+  }
+  .certificate-ribbon {
+    display: inline-block; margin: 0; padding: 6px 13px;
+    border-radius: 99px; color: #fff; background: #d3a33c;
+    font-size: 13px; font-weight: 900; letter-spacing: .04em;
+  }
+  .certificate h3 { margin: 10px 0 4px; color: #614c2a; font-size: 24px; }
+  .certificate-date { margin: 0; color: #85734f; font-size: 13px; }
+  .certificate-destination { margin: 8px 0; color: #506f7f; font-weight: 800; }
+  .certificate-copy { margin: 10px 0 14px; color: #61543e; font-weight: 700; }
+  .packed-items {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 7px; max-width: 600px; margin: 0 auto; padding: 0; list-style: none;
+    text-align: left;
+  }
+  .packed-items li {
+    display: flex; justify-content: space-between; gap: 8px; padding: 8px 10px;
+    border: 1px solid #eee1c5; border-radius: 11px; background: #fff;
+    font-size: 13px; font-weight: 700;
+  }
+  .packed-items strong { color: #78602f; white-space: nowrap; }
+  .certificate-total {
+    display: flex; justify-content: center; align-items: center; gap: 10px;
+    margin-top: 13px; color: #614c2a; font-weight: 800;
+  }
+  .certificate-total strong { font-size: 21px; }
+  .certificate-signoff { margin: 18px 0 0; color: #7b6540; font-weight: 700; }
+  .feedback.limit { color: #9c5735; background: #fff0df; }
+  .warning-modal {
+    position: fixed; inset: 0; z-index: 1100; display: grid; place-items: center;
+    padding: 20px; background: rgba(67, 25, 30, .68); backdrop-filter: blur(4px);
+  }
+  .warning-card {
+    position: relative; width: min(460px, 100%); padding: 30px 24px;
+    border: 5px solid #d94747; border-radius: 24px; background: #fff8f1;
+    box-shadow: 0 0 0 9px rgba(255, 255, 255, .85), 0 18px 55px rgba(0, 0, 0, .35);
+    text-align: center; animation: warning-pop .22s ease-out, warning-flash .8s ease-in-out infinite alternate;
+  }
+  @keyframes warning-pop { from { opacity: 0; transform: scale(.8); } to { opacity: 1; transform: scale(1); } }
+  @keyframes warning-flash { to { border-color: #ff9a45; box-shadow: 0 0 0 9px rgba(255, 255, 255, .85), 0 0 28px rgba(255, 90, 50, .45); } }
+  .warning-icon { margin: 0; font-size: 56px; line-height: 1.1; }
+  .warning-card h2 { margin: 10px 0 7px; color: #a52c2c; font-size: 27px; }
+  .warning-message { margin: 0; color: #633d36; font-size: 17px; font-weight: 800; line-height: 1.6; }
+  .warning-dismiss { margin-top: 17px; color: #fff; background: #c94848; }
+  .warning-audio-note { margin: 10px 0 0; color: #8a7169; font-size: 12px; }
   details { margin-top: 12px; padding: 11px 13px; border-radius: 13px; background: #fff8e9; }
   summary { cursor: pointer; font-weight: 800; }
   .answer { margin: 10px 0 0; color: #645875; line-height: 1.7; }
@@ -152,6 +294,13 @@ APP_HTML = r"""
     .app { padding: 10px; }
     .hero { padding: 15px; gap: 12px; }
     .hero-badge { flex-basis: 58px; height: 58px; font-size: 35px; }
+    .airport-decor { display: none; }
+    .music-control { margin-left: 0; padding: 8px 10px; font-size: 12px; }
+    .suitcase-options { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+    .destination-options { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .destination-option { padding: 8px 6px; }
+    .suitcase-option { padding: 8px 4px; font-size: 12px; }
+    .suitcase-option-art { width: 62px; height: 48px; }
     .game-grid { grid-template-columns: 1fr; }
     .panel { padding: 14px; }
   }
@@ -163,10 +312,30 @@ APP_HTML = r"""
     <div class="hero-badge" aria-hidden="true">🧳</div>
     <div>
       <h1>꼬마 여행단의 캐리어 챌린지!</h1>
-      <p>움직이는 컨베이어 벨트에서 물건을 캐리어로 옮기고 무게를 맞춰요. ✈️</p>
+      <p>공항 수하물 벨트에서 짐을 골라 담고, 목표 무게를 직접 계산해 봐요. ✈️</p>
     </div>
+    <div class="airport-decor" aria-hidden="true">
+      <span class="hero-plane">✈️</span>
+      <div class="departure-board">GATE 03<strong>BOARDING</strong></div>
+    </div>
+    <button id="music-toggle" class="music-control" type="button" aria-pressed="true">
+      🔊 여행 음악 켜짐
+    </button>
   </header>
+  <p id="music-status" class="music-status" role="status">여행지를 선택하면 그곳만의 여행 음악이 시작돼요.</p>
 
+  <section id="suitcase-picker" class="panel">
+    <h2>🧳 여행 캐리어를 골라요!</h2>
+    <p class="hint">캐리어 디자인과 해외 여행지를 하나씩 골라 여행을 시작해요!</p>
+    <div id="suitcase-options" class="suitcase-options"></div>
+    <h2 class="destination-heading">✈️ 어디로 떠날까요?</h2>
+    <div id="destination-options" class="destination-options"></div>
+    <button id="start-journey" class="start-journey" disabled>
+      캐리어와 여행지를 골라 주세요
+    </button>
+  </section>
+
+  <div id="game-screen" class="hidden">
   <section class="panel">
     <div class="target-row">
       <div>
@@ -178,18 +347,19 @@ APP_HTML = r"""
       </div>
       <div id="custom-setting" class="target-setting hidden">
         <label for="custom-target">목표 무게</label>
-        <input id="custom-target" type="number" min="0" max="10" step="0.1" value="1.5">
+        <input id="custom-target" type="number" min="0" max="10" step="0.1" value="5.0">
         <span>kg</span>
       </div>
       <button id="new-problem" class="new-problem" onclick="newChallenge()">🎲 새 미션</button>
     </div>
     <p id="problem-copy" class="problem-copy"></p>
+    <p id="destination-banner" class="destination-banner"></p>
   </section>
 
   <div class="game-grid">
     <section class="panel">
       <h2>🎒 컨베이어 벨트</h2>
-      <p class="hint">움직이는 물건을 캐리어로 끌어 놓거나, ‘담기’ 버튼을 눌러요.</p>
+      <p class="hint">벨트 배경을 좌우로 끌어 움직여 보세요. 짐은 캐리어로 끌어 담아요. 같은 물건은 최대 2개까지!</p>
       <div id="item-grid" class="conveyor-window">
         <div id="conveyor-track" class="conveyor-track"></div>
         <div class="conveyor-belt" aria-hidden="true"></div>
@@ -197,21 +367,28 @@ APP_HTML = r"""
     </section>
 
     <section class="panel">
-      <h2>🧳 내 캐리어</h2>
-      <p class="hint">물건을 여기에 놓으면 가방에 들어가요. 가방 안의 물건을 다시 끌어내도 돼요.</p>
+      <h2>🧳 <span id="selected-suitcase-name">내 캐리어</span></h2>
+      <p class="hint">짐을 끌어오면 캐리어 입이 열려요. 넣은 짐은 다시 끌어낼 수 있어요.</p>
       <div id="suitcase-zone" class="suitcase-zone"
            ondragover="allowDrop(event)" ondragleave="leaveDrop(event)" ondrop="dropOnBag(event)">
-        <svg class="suitcase-art" viewBox="0 0 240 145" role="img" aria-label="열린 보라색 여행 캐리어 그림">
-          <path d="M92 33V20c0-9 7-15 16-15h25c9 0 16 6 16 15v13h-12V21c0-3-2-5-5-5h-23c-3 0-5 2-5 5v12z" fill="#8067c7"/>
-          <path d="M20 53Q20 42 32 39l82-17 84 17q12 3 12 14v68q0 12-12 14l-78 12-88-14q-12-2-12-14z" fill="#b9a5e5" stroke="#7059b4" stroke-width="4"/>
-          <path d="M22 56l91 18 94-18v61l-94 16-91-16z" fill="#8f78cf" stroke="#7059b4" stroke-width="4"/>
+        <div id="suitcase-visual" class="suitcase-visual">
+        <svg class="suitcase-art" viewBox="0 0 240 145" role="img" aria-label="선택한 여행 캐리어 그림">
+          <path id="suitcase-handle" d="M92 33V20c0-9 7-15 16-15h25c9 0 16 6 16 15v13h-12V21c0-3-2-5-5-5h-23c-3 0-5 2-5 5v12z" fill="#8067c7"/>
+          <path id="suitcase-shell" d="M20 53Q20 42 32 39l82-17 84 17q12 3 12 14v68q0 12-12 14l-78 12-88-14q-12-2-12-14z" fill="#b9a5e5" stroke="#7059b4" stroke-width="4"/>
+          <path id="suitcase-inside" d="M22 56l91 18 94-18v61l-94 16-91-16z" fill="#8f78cf" stroke="#7059b4" stroke-width="4"/>
           <path d="M113 74v59M52 62v63M174 63v61" stroke="#d8cdf2" stroke-width="4" stroke-linecap="round"/>
           <path d="M43 139v5m144-5v5" stroke="#51486a" stroke-width="7" stroke-linecap="round"/>
           <circle cx="39" cy="111" r="4" fill="#ffe08a"/><circle cx="190" cy="107" r="4" fill="#ffe08a"/>
           <path d="M110 91h10" stroke="#ffe08a" stroke-width="5" stroke-linecap="round"/>
+          <g id="suitcase-lid">
+            <path id="suitcase-lid-shape" d="M22 56l91 18 94-18-8-20-86-17-83 17z"
+              fill="#d4c7f1" stroke="#7059b4" stroke-width="4" stroke-linejoin="round"/>
+            <g id="suitcase-pattern"></g>
+          </g>
         </svg>
         <p class="drop-hint">👇 여기에 물건을 끌어다 놓아요!</p>
         <div id="bag-items" class="bag-items"></div>
+        </div>
       </div>
       <button class="clear-button" onclick="clearBag()">🧹 캐리어 비우기</button>
     </section>
@@ -221,8 +398,7 @@ APP_HTML = r"""
     <h2>⚖️ 무게 확인</h2>
     <div class="stats" style="margin-top:12px">
       <div class="stat"><span class="stat-label">현재 캐리어 무게</span><strong id="current-weight" class="stat-value">0.0 kg</strong></div>
-      <div class="stat"><span class="stat-label">목표 무게</span><strong id="target-weight" class="stat-value">1.2 kg</strong></div>
-      <div class="stat"><span id="difference-label" class="stat-label">남은 무게</span><strong id="difference" class="stat-value">1.2 kg</strong></div>
+      <div class="stat"><span class="stat-label">목표 무게</span><strong id="target-weight" class="stat-value">5.0 kg</strong></div>
     </div>
     <div class="progress-track" aria-label="목표 무게 진행 정도"><div id="progress-bar" class="progress-bar"></div></div>
     <p id="feedback" class="feedback near" role="status"></p>
@@ -231,11 +407,94 @@ APP_HTML = r"""
       <p id="answer" class="answer"></p>
     </details>
   </section>
+  </div>
+
+  <div id="certificate-modal" class="certificate-modal hidden" role="dialog"
+       aria-modal="true" aria-labelledby="certificate-title" onclick="closeCertificateFromBackdrop(event)">
+    <section class="certificate">
+      <button class="certificate-close" aria-label="인증서 닫기" onclick="closeCertificate()">×</button>
+      <p class="certificate-ribbon">✦ 여행 준비 완료 ✦</p>
+      <h3 id="certificate-title">나의 여행 짐 인증서</h3>
+      <p id="certificate-date" class="certificate-date"></p>
+      <p id="certificate-destination" class="certificate-destination"></p>
+      <p class="certificate-copy">챙긴 물건 목록</p>
+      <ul id="packed-items" class="packed-items"></ul>
+      <div class="certificate-total">
+        <span>캐리어 총 무게</span>
+        <strong id="certificate-weight"></strong>
+      </div>
+      <p class="certificate-signoff">즐겁고 안전한 여행 되세요! ✈️</p>
+    </section>
+  </div>
+  <div id="overweight-modal" class="warning-modal hidden" role="alertdialog"
+       aria-modal="true" aria-labelledby="overweight-title" aria-describedby="overweight-message">
+    <section class="warning-card">
+      <p class="warning-icon" aria-hidden="true">🚨</p>
+      <h2 id="overweight-title">삐빅! 무게 초과!</h2>
+      <p id="overweight-message" class="warning-message">
+        캐리어가 목표보다 무거워요!<br>짐을 하나 빼고 다시 계산해 보세요.
+      </p>
+      <button id="warning-dismiss" class="warning-dismiss" type="button">확인했어요</button>
+      <p id="warning-audio-note" class="warning-audio-note"></p>
+    </section>
+  </div>
 </main>
 
 <script>
 const ITEMS = __ITEM_DATA__;
 const CHALLENGES = __CHALLENGE_DATA__;
+const SUITCASES = [
+  { name: "구름 탐험대", motif: "☁️", pattern: "clouds", main: "#b9a5e5", inside: "#8f78cf", lid: "#d4c7f1", accent: "#7059b4" },
+  { name: "파도 여행자", motif: "🌊", pattern: "waves", main: "#7fc8e8", inside: "#529dbd", lid: "#b7e7f6", accent: "#28627b" },
+  { name: "레몬 피크닉", motif: "🍋", pattern: "dots", main: "#f4cf67", inside: "#e5b944", lid: "#ffe9a4", accent: "#916a21" },
+  { name: "딸기 별빛", motif: "⭐", pattern: "stars", main: "#f08ca4", inside: "#d86982", lid: "#ffc0cf", accent: "#8e3f58" },
+  { name: "민트 정원", motif: "🌿", pattern: "leaves", main: "#87c9a7", inside: "#62a884", lid: "#c5efd8", accent: "#356d52" },
+  { name: "밤하늘 탐험", motif: "🌙", pattern: "night", main: "#68759b", inside: "#4a5578", lid: "#a8b4db", accent: "#333a59" },
+  { name: "코랄 선셋", motif: "🌞", pattern: "sunset", main: "#ff9278", inside: "#e7735e", lid: "#ffc2a8", accent: "#9b4b42" },
+  { name: "숲속 친구들", motif: "🌲", pattern: "forest", main: "#91aa78", inside: "#698754", lid: "#c5d6a9", accent: "#435d3b" },
+  { name: "실버 다이아", motif: "💎", pattern: "diamonds", main: "#b9c3cf", inside: "#9ba8b5", lid: "#e2e8ef", accent: "#59636e" },
+  { name: "로즈 가든", motif: "🌸", pattern: "flowers", main: "#e6a3c7", inside: "#cc77a4", lid: "#f8d1e5", accent: "#8c4f72" },
+  { name: "오렌지 사파리", motif: "🐾", pattern: "spots", main: "#ee9b56", inside: "#cf7634", lid: "#ffd29f", accent: "#87502a" },
+  { name: "아이스 크리스털", motif: "❄️", pattern: "snow", main: "#91c9ef", inside: "#68a6d1", lid: "#cdeeff", accent: "#426d90" }
+];
+const DESTINATIONS = [
+  { city: "도쿄", country: "일본", flag: "🇯🇵", icon: "🗼" },
+  { city: "파리", country: "프랑스", flag: "🇫🇷", icon: "🥐" },
+  { city: "런던", country: "영국", flag: "🇬🇧", icon: "🎡" },
+  { city: "뉴욕", country: "미국", flag: "🇺🇸", icon: "🗽" },
+  { city: "시드니", country: "호주", flag: "🇦🇺", icon: "🦘" },
+  { city: "싱가포르", country: "싱가포르", flag: "🇸🇬", icon: "🦁" },
+  { city: "로마", country: "이탈리아", flag: "🇮🇹", icon: "🏛️" },
+  { city: "방콕", country: "태국", flag: "🇹🇭", icon: "🐘" },
+  { city: "밴쿠버", country: "캐나다", flag: "🇨🇦", icon: "🍁" },
+  { city: "카이로", country: "이집트", flag: "🇪🇬", icon: "🐫" }
+];
+const DESTINATION_MUSIC = [
+  { tempo: 330, wave: "sine", melody: [76, 79, 83, 88, 83, 79, 81, 79], bass: [52, 59, 55, 59] },
+  { tempo: 390, wave: "triangle", melody: [67, 71, 74, 79, 76, 74, 71, 69], bass: [43, 50, 47, 50] },
+  { tempo: 420, wave: "sine", melody: [72, 76, 79, 76, 74, 77, 81, 77], bass: [48, 55, 52, 55] },
+  { tempo: 280, wave: "triangle", melody: [60, 67, 72, 74, 72, 67, 64, 67], bass: [36, 43, 40, 43] },
+  { tempo: 350, wave: "sine", melody: [69, 72, 76, 79, 76, 72, 74, 72], bass: [45, 52, 48, 52] },
+  { tempo: 310, wave: "triangle", melody: [74, 78, 81, 86, 81, 78, 76, 78], bass: [50, 57, 54, 57] },
+  { tempo: 370, wave: "sine", melody: [65, 69, 72, 77, 76, 72, 69, 67], bass: [41, 48, 45, 48] },
+  { tempo: 300, wave: "triangle", melody: [62, 67, 71, 74, 71, 67, 69, 67], bass: [38, 45, 42, 45] },
+  { tempo: 440, wave: "sine", melody: [71, 74, 78, 83, 78, 74, 76, 74], bass: [47, 54, 50, 54] },
+  { tempo: 340, wave: "triangle", melody: [64, 67, 73, 76, 73, 67, 69, 67], bass: [40, 47, 43, 47] }
+];
+const SUITCASE_PATTERNS = {
+  clouds: '<path d="M37 54q-10 0-10-8t9-9q4-12 16-8 7 2 8 9 10 0 10 8t-10 8z" fill="#fff" opacity=".8"/><path d="M132 45q-8 0-8-7t8-7q4-9 13-6 6 2 7 8 8 0 8 6t-8 6z" fill="#fff" opacity=".8"/>',
+  waves: '<path d="M30 43q12-10 24 0t24 0m18 10q12-10 24 0t24 0m-85 8q12-10 24 0t24 0" fill="none" stroke="#eafaff" stroke-width="4" stroke-linecap="round"/>',
+  dots: '<circle cx="48" cy="43" r="6" fill="#fff5c3"/><circle cx="84" cy="56" r="5" fill="#fff5c3"/><circle cx="123" cy="42" r="6" fill="#fff5c3"/><circle cx="164" cy="56" r="5" fill="#fff5c3"/>',
+  stars: '<path d="m45 36 3 8 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1zm67 9 3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1zm41-13 2 6 7 1-5 4 1 7-5-3-5 3 1-7-5-4 7-1z" fill="#fff2b0"/>',
+  leaves: '<path d="M43 58q-4-18 17-25 2 20-17 25zm0 0q-17-2-19-19 17 1 19 19zm63-5q-4-18 17-25 2 20-17 25zm0 0q-17-2-19-19 17 1 19 19zm51 4q-4-18 17-25 2 20-17 25z" fill="#eaffd8"/><path d="M43 58l16-18m47 13 16-18m51 23 14-17" stroke="#4f8d69" stroke-width="2"/>',
+  night: '<circle cx="48" cy="43" r="3" fill="#fff"/><circle cx="87" cy="58" r="2" fill="#fff"/><circle cx="124" cy="39" r="3" fill="#fff"/><circle cx="164" cy="55" r="2" fill="#fff"/><path d="M78 34a10 10 0 1 0 12 13 12 12 0 1 1-12-13z" fill="#ffe89a"/>',
+  sunset: '<circle cx="133" cy="41" r="14" fill="#ffe7a0"/><path d="M117 42h32m-29 7h26m-20 7h14" stroke="#fff4d6" stroke-width="3" stroke-linecap="round"/>',
+  forest: '<path d="m45 57 13-22 13 22zm54 0 13-22 13 22zm52 0 12-22 13 22z" fill="#e9f2cf"/><path d="M58 57v7m54-7v7m51-7v7" stroke="#526c42" stroke-width="3"/>',
+  diamonds: '<path d="m52 34 12 13-12 13-12-13zm61 0 12 13-12 13-12-13zm51 0 12 13-12 13-12-13z" fill="none" stroke="#fff" stroke-width="4"/>',
+  flowers: '<circle cx="55" cy="48" r="5" fill="#ffe88f"/><circle cx="55" cy="39" r="6" fill="#fff"/><circle cx="64" cy="48" r="6" fill="#fff"/><circle cx="55" cy="57" r="6" fill="#fff"/><circle cx="46" cy="48" r="6" fill="#fff"/><circle cx="128" cy="48" r="5" fill="#ffe88f"/><circle cx="128" cy="39" r="6" fill="#fff"/><circle cx="137" cy="48" r="6" fill="#fff"/><circle cx="128" cy="57" r="6" fill="#fff"/><circle cx="119" cy="48" r="6" fill="#fff"/>',
+  spots: '<ellipse cx="46" cy="43" rx="8" ry="5" fill="#fff0d6"/><ellipse cx="82" cy="57" rx="7" ry="5" fill="#fff0d6"/><ellipse cx="123" cy="42" rx="8" ry="5" fill="#fff0d6"/><ellipse cx="164" cy="56" rx="7" ry="5" fill="#fff0d6"/>',
+  snow: '<path d="M49 34v26m-11-20 22 14m0-14L38 54m71-20v26m-11-20 22 14m0-14-22 14m71-20v26m-11-20 22 14m0-14-22 14" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'
+};
 const ITEM_ART = {
   book: '<path d="M18 21h28q7 0 7 7v40H25q-7 0-7-7z" fill="#ffd166" stroke="#7d5b29" stroke-width="4"/><path d="M82 21H54q-7 0-7 7v40h28q7 0 7-7z" fill="#ffe7a3" stroke="#7d5b29" stroke-width="4"/><path d="M27 33h14M60 33h14M27 43h14M60 43h14" stroke="#fff" stroke-width="4" stroke-linecap="round"/>',
   shirt: '<path d="M31 19l17-8 17 8 18 13-9 15-10-7v30H32V40l-10 7-9-15z" fill="#ff8fab" stroke="#843e5a" stroke-width="4" stroke-linejoin="round"/><path d="M40 14q8 13 16 0" fill="none" stroke="#fff" stroke-width="4"/>',
@@ -247,13 +506,34 @@ const ITEM_ART = {
   snack: '<path d="M28 15h44l-5 58H33z" fill="#ffc8a2" stroke="#9c6748" stroke-width="4" stroke-linejoin="round"/><path d="M28 22h45M34 64h36" stroke="#fff" stroke-width="4"/><circle cx="50" cy="43" r="11" fill="#ffcf56"/><path d="M48 37l3 5 5 1-4 4 1 5-5-3-5 3 1-5-4-4 5-1z" fill="#f28c45"/>',
   hat: '<path d="M24 50q3-27 28-29 22 1 27 29l-4 8H28z" fill="#f4a261" stroke="#895432" stroke-width="4"/><path d="M16 53q33-13 68 0-4 13-34 13-27 0-34-13z" fill="#ffca83" stroke="#895432" stroke-width="4"/><circle cx="51" cy="19" r="4" fill="#fff"/>',
   charger: '<rect x="28" y="26" width="45" height="43" rx="10" fill="#c3aed6" stroke="#6b5b79" stroke-width="4"/><path d="M40 26V15m20 11V15" stroke="#6b5b79" stroke-width="5" stroke-linecap="round"/><path d="M50 37l-7 12h9l-3 10 12-16h-9l4-6z" fill="#fff2a8"/>',
-  umbrella: '<path d="M50 15Q20 17 13 48q18-13 37 0 19-13 37 0Q80 17 50 15z" fill="#90be6d" stroke="#4f7041" stroke-width="4"/><path d="M50 19v41q0 13 11 13 9 0 9-9" fill="none" stroke="#4f7041" stroke-width="5" stroke-linecap="round"/><path d="M50 20v29" stroke="#dff2c8" stroke-width="3"/>'
+  umbrella: '<path d="M50 15Q20 17 13 48q18-13 37 0 19-13 37 0Q80 17 50 15z" fill="#90be6d" stroke="#4f7041" stroke-width="4"/><path d="M50 19v41q0 13 11 13 9 0 9-9" fill="none" stroke="#4f7041" stroke-width="5" stroke-linecap="round"/><path d="M50 20v29" stroke="#dff2c8" stroke-width="3"/>',
+  backpack: '<path d="M30 35q0-24 21-24t21 24v37H30z" fill="#f4a261" stroke="#895432" stroke-width="4"/><path d="M25 42q-10 4-9 24v8h19V43m32 0q19 1 19 24v7H67" fill="none" stroke="#895432" stroke-width="5"/><rect x="37" y="43" width="28" height="20" rx="6" fill="#ffd08a" stroke="#895432" stroke-width="3"/><path d="M43 32h16" stroke="#fff" stroke-width="4" stroke-linecap="round"/>',
+  coat: '<path d="M35 17l16-7 16 7 17 12-9 16-9-6v37H35V39l-9 6-9-16z" fill="#9db4d8" stroke="#4c5d7a" stroke-width="4" stroke-linejoin="round"/><path d="M51 12v63m-8-30 8 6 8-6" fill="none" stroke="#eaf3ff" stroke-width="4"/><circle cx="56" cy="35" r="2" fill="#4c5d7a"/><circle cx="56" cy="48" r="2" fill="#4c5d7a"/>',
+  toiletry: '<rect x="18" y="28" width="66" height="42" rx="12" fill="#a8dadc" stroke="#47788a" stroke-width="4"/><path d="M27 29q3-15 24-15t24 15M24 39h54" fill="none" stroke="#47788a" stroke-width="4"/><path d="M43 51h20m-16 9h12" stroke="#fff" stroke-width="4" stroke-linecap="round"/>',
+  pajamas: '<path d="M25 17l16-7 13 8 14-8 15 10-9 14-9-5v18H35V29l-9 5-9-13z" fill="#cdb4db" stroke="#705b7e" stroke-width="4" stroke-linejoin="round"/><path d="M35 48h39l-4 28H53l-3-17-4 17H31z" fill="#b9a2d0" stroke="#705b7e" stroke-width="4" stroke-linejoin="round"/>',
+  tablet: '<rect x="23" y="10" width="56" height="66" rx="8" fill="#596273" stroke="#303744" stroke-width="4"/><rect x="29" y="17" width="44" height="51" rx="3" fill="#9be0ef"/><circle cx="51" cy="72" r="2" fill="#fff"/>',
+  teddy: '<circle cx="31" cy="24" r="12" fill="#d9a679" stroke="#76543d" stroke-width="4"/><circle cx="71" cy="24" r="12" fill="#d9a679" stroke="#76543d" stroke-width="4"/><circle cx="51" cy="39" r="27" fill="#e8bd92" stroke="#76543d" stroke-width="4"/><ellipse cx="51" cy="48" rx="14" ry="10" fill="#f7e0c3"/><circle cx="42" cy="37" r="3" fill="#3c3028"/><circle cx="60" cy="37" r="3" fill="#3c3028"/><path d="M48 47q3-4 6 0-3 5-6 0z" fill="#79513a"/><path d="M32 63q19 17 38 0v13H32z" fill="#d9a679" stroke="#76543d" stroke-width="3"/>',
+  headphones: '<path d="M23 48V37q0-29 28-29t28 29v11" fill="none" stroke="#514d63" stroke-width="8" stroke-linecap="round"/><rect x="15" y="41" width="19" height="29" rx="8" fill="#b8b8d1" stroke="#514d63" stroke-width="4"/><rect x="66" y="41" width="19" height="29" rx="8" fill="#b8b8d1" stroke="#514d63" stroke-width="4"/>',
+  sunglasses: '<path d="M14 30h32l-3 24q-2 9-13 9T17 53zm40 0h32l-3 23q-2 10-13 10T57 54zM46 37h8m-40-7-5-5m68 5 5-5" fill="#596273" stroke="#353b48" stroke-width="4" stroke-linejoin="round"/><path d="M21 36h18m26 0h18" stroke="#a9e3f2" stroke-width="4"/>'
 };
 
 let mode = "challenge";
 let challengeIndex = 0;
 let bag = [];
 let dragging = null;
+let selectedSuitcase = null;
+let selectedDestination = null;
+let lastCertificateSignature = "";
+let wasOverweight = false;
+let overweightTimer = null;
+let conveyorPointerId = null;
+let conveyorStartX = 0;
+let conveyorStartOffset = 0;
+let musicEnabled = true;
+let audioContext = null;
+let musicMaster = null;
+let musicTimer = null;
+let musicStep = 0;
 
 function weightText(tenths) {
   return `${Math.floor(tenths / 10)}.${tenths % 10} kg`;
@@ -263,9 +543,216 @@ function itemImage(id) {
   return `<svg viewBox="0 0 100 82" role="img" aria-label="${ITEMS[id].name} 그림">${ITEM_ART[id]}</svg>`;
 }
 
+function renderSuitcaseOptions() {
+  document.getElementById("suitcase-options").innerHTML = SUITCASES.map((suitcase, index) => `
+    <button type="button" class="suitcase-option${selectedSuitcase === index ? " selected" : ""}"
+      data-suitcase-index="${index}" aria-pressed="${selectedSuitcase === index}">
+      <span class="suitcase-option-art">
+        <svg viewBox="0 0 100 70" aria-hidden="true">
+          <path d="M37 20v-6q0-7 7-7h12q7 0 7 7v6" fill="none" stroke="${suitcase.accent}" stroke-width="5"/>
+          <rect x="17" y="18" width="66" height="45" rx="9" fill="${suitcase.main}" stroke="${suitcase.accent}" stroke-width="4"/>
+          <path d="M50 20v41" stroke="${suitcase.lid}" stroke-width="4"/>
+          <circle cx="30" cy="64" r="4" fill="${suitcase.accent}"/><circle cx="70" cy="64" r="4" fill="${suitcase.accent}"/>
+        </svg>
+        <span class="suitcase-motif">${suitcase.motif}</span>
+      </span>
+      <span>${suitcase.name}</span>
+    </button>
+  `).join("");
+}
+
+function renderDestinationOptions() {
+  document.getElementById("destination-options").innerHTML = DESTINATIONS.map((destination, index) => `
+    <button type="button" class="destination-option${selectedDestination === index ? " selected" : ""}"
+      data-destination-index="${index}" aria-pressed="${selectedDestination === index}">
+      <span class="destination-flag">${destination.flag}</span>
+      <span><span class="destination-name">${destination.icon} ${destination.city}</span>
+        <span class="destination-country">${destination.country}</span></span>
+    </button>
+  `).join("");
+}
+
+function updateStartButton() {
+  const startButton = document.getElementById("start-journey");
+  const ready = selectedSuitcase !== null && selectedDestination !== null;
+  startButton.disabled = !ready;
+  startButton.textContent = ready
+    ? `${SUITCASES[selectedSuitcase].name} 캐리어로 ${DESTINATIONS[selectedDestination].city} 여행 시작!`
+    : selectedSuitcase === null ? "캐리어 디자인을 골라 주세요" : "여행지를 골라 주세요";
+}
+
+function playOverweightAlarm() {
+  const AudioContextType = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextType) {
+    document.getElementById("warning-audio-note").textContent =
+      "이 브라우저에서는 경고음을 재생할 수 없어요.";
+    return;
+  }
+  if (!audioContext) audioContext = new AudioContextType();
+  audioContext.resume().then(() => {
+    if (!wasOverweight) return;
+    const now = audioContext.currentTime;
+    for (let pulse = 0; pulse < 3; pulse += 1) {
+      const startAt = now + pulse * 0.28;
+      const oscillator = audioContext.createOscillator();
+      const volume = audioContext.createGain();
+      oscillator.type = "square";
+      oscillator.frequency.value = pulse === 1 ? 620 : 760;
+      volume.gain.setValueAtTime(0.0001, startAt);
+      volume.gain.exponentialRampToValueAtTime(0.12, startAt + 0.015);
+      volume.gain.exponentialRampToValueAtTime(0.0001, startAt + 0.16);
+      oscillator.connect(volume);
+      volume.connect(audioContext.destination);
+      oscillator.start(startAt);
+      oscillator.stop(startAt + 0.18);
+    }
+  }, () => {
+    document.getElementById("warning-audio-note").textContent =
+      "경고음이 재생되지 않아요. 화면 안내를 확인해 주세요.";
+  });
+}
+
+function closeOverweightWarning() {
+  document.getElementById("overweight-modal").classList.add("hidden");
+  if (overweightTimer !== null) window.clearTimeout(overweightTimer);
+  overweightTimer = null;
+}
+
+function showOverweightWarning() {
+  const warning = document.getElementById("overweight-modal");
+  document.getElementById("warning-audio-note").textContent = "";
+  warning.classList.remove("hidden");
+  if (overweightTimer !== null) window.clearTimeout(overweightTimer);
+  overweightTimer = window.setTimeout(closeOverweightWarning, 3000);
+  playOverweightAlarm();
+}
+
+function playMusicNote(midiNote, startAt, duration, waveform, volume) {
+  const oscillator = audioContext.createOscillator();
+  const envelope = audioContext.createGain();
+  oscillator.type = waveform;
+  oscillator.frequency.value = 440 * Math.pow(2, (midiNote - 69) / 12);
+  envelope.gain.setValueAtTime(0.0001, startAt);
+  envelope.gain.exponentialRampToValueAtTime(volume, startAt + 0.025);
+  envelope.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
+  oscillator.connect(envelope);
+  envelope.connect(musicMaster);
+  oscillator.start(startAt);
+  oscillator.stop(startAt + duration + 0.03);
+}
+
+function playMusicStep() {
+  if (!musicEnabled || selectedDestination === null || !audioContext || audioContext.state !== "running") return;
+  const tune = DESTINATION_MUSIC[selectedDestination];
+  const step = musicStep++;
+  const beatLength = tune.tempo / 1000;
+  const startAt = audioContext.currentTime + 0.03;
+  playMusicNote(tune.melody[step % tune.melody.length], startAt, beatLength * 0.72, tune.wave, 0.24);
+  if (step % 4 === 0) {
+    const bassIndex = Math.floor(step / 4) % tune.bass.length;
+    playMusicNote(tune.bass[bassIndex], startAt, beatLength * 2.8, "sine", 0.32);
+  }
+}
+
+function startDestinationMusic() {
+  if (!musicEnabled || selectedDestination === null) return;
+  const AudioContextType = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextType) {
+    document.getElementById("music-status").textContent =
+      "이 브라우저에서는 여행 음악을 재생할 수 없어요.";
+    return;
+  }
+  if (!audioContext) {
+    audioContext = new AudioContextType();
+    musicMaster = audioContext.createGain();
+    musicMaster.gain.value = 0.07;
+    musicMaster.connect(audioContext.destination);
+  }
+  if (musicTimer !== null) window.clearInterval(musicTimer);
+  musicTimer = null;
+  musicStep = 0;
+  const destination = selectedDestination;
+  audioContext.resume().then(() => {
+    if (!musicEnabled || selectedDestination !== destination) return;
+    document.getElementById("music-status").textContent =
+      `${DESTINATIONS[destination].flag} ${DESTINATIONS[destination].city} 여행 음악 재생 중 · 🔊 버튼으로 끌 수 있어요.`;
+    playMusicStep();
+    musicTimer = window.setInterval(playMusicStep, DESTINATION_MUSIC[destination].tempo);
+  }, () => {
+    document.getElementById("music-status").textContent =
+      "음악을 시작할 수 없어요. 🔊 버튼을 다시 눌러 주세요.";
+  });
+}
+
+function toggleMusic() {
+  musicEnabled = !musicEnabled;
+  const button = document.getElementById("music-toggle");
+  button.setAttribute("aria-pressed", String(musicEnabled));
+  button.textContent = musicEnabled ? "🔊 여행 음악 켜짐" : "🔇 여행 음악 꺼짐";
+  if (!musicEnabled) {
+    if (musicTimer !== null) window.clearInterval(musicTimer);
+    musicTimer = null;
+    if (musicMaster && audioContext) {
+      musicMaster.gain.setTargetAtTime(0.0001, audioContext.currentTime, 0.04);
+    }
+    document.getElementById("music-status").textContent = "여행 음악이 꺼져 있어요.";
+    return;
+  }
+  if (musicMaster && audioContext) {
+    musicMaster.gain.setTargetAtTime(0.07, audioContext.currentTime, 0.04);
+  }
+  if (selectedDestination === null) {
+    document.getElementById("music-status").textContent = "여행지를 선택하면 그곳만의 여행 음악이 시작돼요.";
+  } else {
+    startDestinationMusic();
+  }
+}
+
+function updateSuitcaseArtwork() {
+  const suitcase = SUITCASES[selectedSuitcase ?? 0];
+  document.getElementById("suitcase-handle").setAttribute("fill", suitcase.accent);
+  document.getElementById("suitcase-shell").setAttribute("fill", suitcase.main);
+  document.getElementById("suitcase-shell").setAttribute("stroke", suitcase.accent);
+  document.getElementById("suitcase-inside").setAttribute("fill", suitcase.inside);
+  document.getElementById("suitcase-inside").setAttribute("stroke", suitcase.accent);
+  document.getElementById("suitcase-lid-shape").setAttribute("fill", suitcase.lid);
+  document.getElementById("suitcase-lid-shape").setAttribute("stroke", suitcase.accent);
+  document.getElementById("suitcase-pattern").innerHTML = SUITCASE_PATTERNS[suitcase.pattern];
+  document.getElementById("selected-suitcase-name").textContent = suitcase.name;
+}
+
+function selectSuitcase(index) {
+  selectedSuitcase = index;
+  renderSuitcaseOptions();
+  updateSuitcaseArtwork();
+  updateStartButton();
+}
+
+function selectDestination(index) {
+  selectedDestination = index;
+  renderDestinationOptions();
+  updateStartButton();
+  startDestinationMusic();
+}
+
+function startJourney() {
+  if (selectedSuitcase === null || selectedDestination === null) return;
+  document.getElementById("suitcase-picker").classList.add("hidden");
+  document.getElementById("game-screen").classList.remove("hidden");
+  draw();
+}
+
+function closeCertificate() {
+  document.getElementById("certificate-modal").classList.add("hidden");
+}
+
+function closeCertificateFromBackdrop(event) {
+  if (event.target === event.currentTarget) closeCertificate();
+}
+
 function renderItems() {
   const cards = Object.keys(ITEMS).map(id => `
-    <article class="item-card" draggable="true" aria-label="${ITEMS[id].name} ${weightText(ITEMS[id].weight)}"
+    <article class="item-card" data-item-id="${id}" draggable="true" aria-label="${ITEMS[id].name} ${weightText(ITEMS[id].weight)}"
       ondragstart="startDrag(event, 'tray', '${id}')">
       <div class="item-art" style="background:${ITEMS[id].color}">${itemImage(id)}</div>
       <span class="item-name">${ITEMS[id].name}</span>
@@ -278,12 +765,27 @@ function renderItems() {
     `<div class="conveyor-group">${cards}</div><div class="conveyor-group" aria-hidden="true">${visualCopy}</div>`;
 }
 
+function updateItemAvailability() {
+  document.querySelectorAll(".item-card").forEach(card => {
+    const itemId = card.dataset.itemId;
+    const limitReached = bag.filter(id => id === itemId).length >= 2;
+    const addButton = card.querySelector(".add-button");
+    card.draggable = !limitReached;
+    card.setAttribute("aria-disabled", String(limitReached));
+    addButton.disabled = limitReached;
+    addButton.textContent = limitReached ? "최대 2개" : "+ 담기";
+  });
+}
+
 function renderBag() {
   const container = document.getElementById("bag-items");
+  const suitcaseZone = document.getElementById("suitcase-zone");
   if (!bag.length) {
-    container.innerHTML = '<p class="empty-bag">아직 캐리어가 비었어요. 물건을 담아 주세요!</p>';
+    container.innerHTML = "";
+    suitcaseZone.classList.add("empty");
     return;
   }
+  suitcaseZone.classList.remove("empty");
   container.innerHTML = bag.map((id, index) => `
     <div class="bag-item" draggable="true" ondragstart="startDrag(event, 'bag', '${index}')">
       ${itemImage(id)}<span>${ITEMS[id].name}<br>${weightText(ITEMS[id].weight)}</span>
@@ -300,32 +802,51 @@ function currentTarget() {
   return Math.max(0, Math.min(100, Math.round(entered * 10)));
 }
 
-function updateDisplay() {
+function updateDisplay(itemAdded = false) {
   const target = currentTarget();
   const total = bag.reduce((sum, id) => sum + ITEMS[id].weight, 0);
-  const difference = target - total;
+  const isMatch = target === total;
+  const isOverweight = total > target;
+  if (isOverweight && (!wasOverweight || itemAdded)) showOverweightWarning();
+  else if (!isOverweight && wasOverweight) closeOverweightWarning();
+  wasOverweight = isOverweight;
+  updateItemAvailability();
   document.getElementById("problem-copy").textContent =
     mode === "challenge"
       ? `미션: 캐리어 무게를 ${weightText(target)}에 맞춰 보세요!`
       : `내가 정한 목표는 ${weightText(target)}예요. 물건을 골라 담아 보세요!`;
+  document.getElementById("destination-banner").textContent =
+    `✈️ 여행지: ${DESTINATIONS[selectedDestination].city}, ${DESTINATIONS[selectedDestination].country}`;
   document.getElementById("current-weight").textContent = weightText(total);
   document.getElementById("target-weight").textContent = weightText(target);
-  document.getElementById("difference-label").textContent =
-    difference > 0 ? "남은 무게" : difference < 0 ? "초과한 무게" : "목표와의 차이";
-  document.getElementById("difference").textContent = weightText(Math.abs(difference));
-
   const progress = target ? Math.min(total / target, 1) * 100 : (total === 0 ? 100 : 0);
   document.getElementById("progress-bar").style.width = `${progress}%`;
   const feedback = document.getElementById("feedback");
-  if (difference === 0) {
+  if (isMatch) {
     feedback.className = "feedback good";
     feedback.textContent = "🎉 딱 맞췄어요! 소수의 덧셈과 뺄셈 실력이 최고예요!";
-  } else if (difference > 0) {
-    feedback.className = "feedback near";
-    feedback.textContent = `조금만 더! ${weightText(difference)}만큼 더 담으면 돼요.`;
   } else {
-    feedback.className = "feedback over";
-    feedback.textContent = `앗, ${weightText(-difference)}만큼 무거워요. 물건을 조금 빼 볼까요?`;
+    feedback.className = "feedback near";
+    feedback.textContent = "현재 무게와 목표 무게를 비교하며 스스로 계산해 보세요!";
+  }
+
+  const completed = isMatch && bag.length > 0;
+  if (completed) {
+    const signature = `${selectedDestination}:${mode}:${challengeIndex}:${target}:${bag.join(",")}`;
+    if (signature !== lastCertificateSignature) {
+      document.getElementById("packed-items").innerHTML = bag.map(id => `
+        <li><span>✅ ${ITEMS[id].name}</span><strong>${weightText(ITEMS[id].weight)}</strong></li>
+      `).join("");
+      document.getElementById("certificate-weight").textContent = weightText(total);
+      document.getElementById("certificate-destination").textContent =
+        `✈️ 여행지: ${DESTINATIONS[selectedDestination].city}, ${DESTINATIONS[selectedDestination].country}`;
+      document.getElementById("certificate-date").textContent =
+        new Date().toLocaleDateString("ko-KR", { year: "numeric", month: "long", day: "numeric" });
+      document.getElementById("certificate-modal").classList.remove("hidden");
+      lastCertificateSignature = signature;
+    }
+  } else {
+    lastCertificateSignature = "";
   }
 
   document.getElementById("answer-box").classList.toggle("hidden", mode !== "challenge");
@@ -353,9 +874,19 @@ function setMode(nextMode) {
 }
 
 function addItem(id) {
+  if (!ITEMS[id]) return;
+  if (bag.filter(itemId => itemId === id).length >= 2) {
+    const feedback = document.getElementById("feedback");
+    feedback.className = "feedback limit";
+    feedback.textContent = `${ITEMS[id].name}은(는) 두 개까지만 담을 수 있어요. 다른 짐을 골라 보세요!`;
+    return;
+  }
   bag.push(id);
+  const suitcaseZone = document.getElementById("suitcase-zone");
+  suitcaseZone.classList.add("packing");
+  window.setTimeout(() => suitcaseZone.classList.remove("packing"), 700);
   renderBag();
-  updateDisplay();
+  updateDisplay(true);
 }
 
 function removeItem(index) {
@@ -377,7 +908,30 @@ function newChallenge() {
       challengeIndex = Math.floor(Math.random() * CHALLENGES.length);
     }
   }
-  clearBag();
+  bag = [];
+  lastCertificateSignature = "";
+  closeCertificate();
+  closeOverweightWarning();
+  wasOverweight = false;
+  renderBag();
+
+  if (musicTimer !== null) window.clearInterval(musicTimer);
+  musicTimer = null;
+  if (musicMaster && audioContext) {
+    musicMaster.gain.setTargetAtTime(0.0001, audioContext.currentTime, 0.04);
+  }
+
+  selectedSuitcase = null;
+  selectedDestination = null;
+  document.getElementById("game-screen").classList.add("hidden");
+  document.getElementById("suitcase-picker").classList.remove("hidden");
+  document.getElementById("music-status").textContent = musicEnabled
+    ? "여행지를 선택하면 그곳만의 여행 음악이 시작돼요."
+    : "여행 음악이 꺼져 있어요.";
+  renderSuitcaseOptions();
+  renderDestinationOptions();
+  updateSuitcaseArtwork();
+  updateStartButton();
 }
 
 function startDrag(event, source, value) {
@@ -408,10 +962,53 @@ function dropOnTray(event) {
   if (payload && payload.source === "bag") removeItem(Number(payload.value));
 }
 
-document.getElementById("custom-target").addEventListener("input", updateDisplay);
+function startConveyorDrag(event) {
+  if ((event.pointerType === "mouse" && event.button !== 0) || event.target.closest(".item-card")) return;
+  const track = document.getElementById("conveyor-track");
+  conveyorPointerId = event.pointerId;
+  conveyorStartX = event.clientX;
+  conveyorStartOffset = Number.parseFloat(track.style.left) || 0;
+  event.currentTarget.setPointerCapture(event.pointerId);
+  event.currentTarget.classList.add("dragging");
+}
+
+function moveConveyor(event) {
+  if (event.pointerId !== conveyorPointerId) return;
+  const track = document.getElementById("conveyor-track");
+  track.style.left = `${conveyorStartOffset + event.clientX - conveyorStartX}px`;
+}
+
+function stopConveyorDrag(event) {
+  if (event.pointerId !== conveyorPointerId) return;
+  conveyorPointerId = null;
+  event.currentTarget.classList.remove("dragging");
+}
+
+document.getElementById("custom-target").addEventListener("input", () => updateDisplay());
 document.getElementById("item-grid").addEventListener("dragover", event => event.preventDefault());
 document.getElementById("item-grid").addEventListener("drop", dropOnTray);
-draw();
+document.getElementById("item-grid").addEventListener("pointerdown", startConveyorDrag);
+document.getElementById("item-grid").addEventListener("pointermove", moveConveyor);
+document.getElementById("item-grid").addEventListener("pointerup", stopConveyorDrag);
+document.getElementById("item-grid").addEventListener("pointercancel", stopConveyorDrag);
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeCertificate();
+});
+renderSuitcaseOptions();
+renderDestinationOptions();
+updateSuitcaseArtwork();
+updateStartButton();
+document.getElementById("suitcase-options").addEventListener("click", event => {
+  const option = event.target.closest("[data-suitcase-index]");
+  if (option) selectSuitcase(Number(option.dataset.suitcaseIndex));
+});
+document.getElementById("destination-options").addEventListener("click", event => {
+  const option = event.target.closest("[data-destination-index]");
+  if (option) selectDestination(Number(option.dataset.destinationIndex));
+});
+document.getElementById("start-journey").addEventListener("click", startJourney);
+document.getElementById("music-toggle").addEventListener("click", toggleMusic);
+document.getElementById("warning-dismiss").addEventListener("click", closeOverweightWarning);
 </script>
 </body>
 </html>
@@ -422,4 +1019,4 @@ APP_HTML = (
     .replace("__CHALLENGE_DATA__", json.dumps(CHALLENGES, ensure_ascii=False))
 )
 
-components.html(APP_HTML, height=1120, scrolling=True)
+components.html(APP_HTML, height=1280, scrolling=True)
