@@ -67,12 +67,13 @@ APP_HTML = r"""
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
+  @import url("https://fonts.googleapis.com/css2?family=Gamja+Flower&family=Jua&display=swap");
   * { box-sizing: border-box; }
   body {
     margin: 0;
     color: #332b44;
     background: linear-gradient(180deg, #d8efff 0%, #f5fbff 48%, #dce5ed 48%, #cbd6df 100%);
-    font-family: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-family: "Gamja Flower", "Apple SD Gothic Neo", "Malgun Gothic", cursive;
   }
   .app { max-width: 1440px; margin: 0 auto; padding: 24px 26px 34px; }
   .hero {
@@ -86,8 +87,12 @@ APP_HTML = r"""
     border-radius: 22px; background: #fff; font-size: 45px;
     box-shadow: 0 4px 0 #f1d3b7;
   }
-  h1 { margin: 0 0 6px; font-size: clamp(24px, 4vw, 34px); }
-  .hero p { margin: 0; color: #665c75; line-height: 1.5; }
+  h1 {
+    margin: 0 0 6px; font-family: "Jua", "Apple SD Gothic Neo", sans-serif;
+    font-size: clamp(26px, 4vw, 36px); letter-spacing: .01em;
+    text-shadow: 2px 2px 0 #fff, 3px 3px 0 rgba(128,103,199,.16);
+  }
+  .hero p { margin: 0; color: #665c75; line-height: 1.5; font-size: 17px; }
   .airport-decor { display: flex; align-items: center; gap: 14px; margin-left: auto; }
   .hero-plane { font-size: 55px; }
   .music-control { margin-left: auto; color: #fff; background: #627da4; white-space: nowrap; }
@@ -108,7 +113,8 @@ APP_HTML = r"""
   .mode-buttons { display: flex; gap: 8px; }
   button {
     border: 0; border-radius: 13px; padding: 10px 15px; color: #443850;
-    background: #f3edf7; font: inherit; font-weight: 700; cursor: pointer;
+    background: #f3edf7; font: inherit; font-family: "Jua", "Apple SD Gothic Neo", sans-serif;
+    font-size: 15px; cursor: pointer;
     transition: transform .12s, box-shadow .12s, background .12s;
   }
   button:hover { transform: translateY(-2px); box-shadow: 0 3px 0 #dfd4e7; }
@@ -200,8 +206,11 @@ APP_HTML = r"""
     box-shadow: 0 4px 0 #e4ba5c; font-size: 38px;
   }
   .game-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
-  h2 { margin: 0 0 4px; font-size: 21px; }
-  .hint { margin: 0 0 13px; color: #756c80; font-size: 14px; }
+  h2 {
+    margin: 0 0 4px; font-family: "Jua", "Apple SD Gothic Neo", sans-serif;
+    font-size: 23px; letter-spacing: .01em;
+  }
+  .hint { margin: 0 0 13px; color: #756c80; font-size: 17px; line-height: 1.35; }
   .conveyor-window {
     position: relative; min-height: 205px; overflow: hidden; padding: 36px 0 20px;
     border: 2px solid #b7c8d6; border-radius: 15px;
@@ -358,6 +367,31 @@ APP_HTML = r"""
   .check-answer-button {
     display: block; margin: 14px auto 0; min-width: 180px;
     color: #fff; background: #8067c7; font-size: 16px;
+  }
+  .destination-name,
+  .item-name,
+  .item-weight,
+  .stat-value,
+  .passport-field,
+  .passport-summary,
+  .traveler-banner-copy strong,
+  .certificate h3,
+  .check-card h2,
+  .warning-card h2,
+  .departure-copy,
+  .feedback,
+  .problem-copy {
+    font-family: "Jua", "Apple SD Gothic Neo", sans-serif;
+  }
+  .passport-field input,
+  input[type=number],
+  .certificate-copy,
+  .certificate-destination,
+  .check-message,
+  .warning-message,
+  .traveler-banner-copy span,
+  .answer {
+    font-family: "Gamja Flower", "Apple SD Gothic Neo", cursive;
   }
   .certificate.folding {
     transform-origin: bottom center;
