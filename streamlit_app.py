@@ -335,6 +335,76 @@ APP_HTML = r"""
     display: block; margin: 14px auto 0; min-width: 180px;
     color: #fff; background: #8067c7; font-size: 16px;
   }
+  .certificate.folding {
+    transform-origin: bottom center;
+    animation: certificate-fold .72s ease-in forwards;
+  }
+  @keyframes certificate-fold {
+    0% { opacity: 1; transform: perspective(900px) rotateX(0) scaleY(1); }
+    55% { opacity: 1; transform: perspective(900px) rotateX(32deg) scaleY(.48); }
+    100% { opacity: 0; transform: perspective(900px) rotateX(62deg) scaleY(.08) translateY(55px); }
+  }
+  .departure-modal {
+    position: fixed; inset: 0; z-index: 1200; display: grid;
+    overflow: hidden; place-items: center;
+    background: linear-gradient(180deg, #91d8f6 0 62%, #d4d9c1 62% 68%, #69746f 68% 100%);
+  }
+  .departure-modal.hidden { display: none; }
+  .departure-copy {
+    position: absolute; top: 30px; z-index: 4;
+    margin: 0; padding: 10px 20px; border: 3px solid rgba(255,255,255,.86);
+    border-radius: 99px; color: #4d5a72; background: rgba(255,255,255,.88);
+    font-size: clamp(17px, 3vw, 25px); font-weight: 900;
+  }
+  .airport-sun {
+    position: absolute; top: 70px; right: 13%; width: 82px; height: 82px;
+    border-radius: 50%; background: #ffe28a; box-shadow: 0 0 35px #fff1ad;
+  }
+  .airport-tower {
+    position: absolute; left: 9%; bottom: 25%;
+    width: 86px; height: 150px; border: 4px solid #536277;
+    border-radius: 8px 8px 3px 3px; background: #eef3f4;
+  }
+  .airport-tower::before {
+    position: absolute; top: -48px; left: -12px; width: 102px; height: 38px;
+    border: 4px solid #536277; border-radius: 12px 12px 3px 3px;
+    background: #78c4de; content: "";
+  }
+  .airport-tower::after {
+    position: absolute; bottom: -20px; left: 50%; width: 8px; height: 20px;
+    background: #536277; content: ""; transform: translateX(-50%);
+  }
+  .runway {
+    position: absolute; right: -10%; bottom: 4%; left: -10%;
+    height: 120px; border-top: 5px solid #eef1f0;
+    background: repeating-linear-gradient(90deg, #69746f 0 70px, #7c8580 70px 140px);
+    transform: perspective(280px) rotateX(22deg);
+  }
+  .runway::after {
+    position: absolute; top: 52px; right: 0; left: 0; height: 7px;
+    background: repeating-linear-gradient(90deg, #fff 0 48px, transparent 48px 92px);
+    content: "";
+  }
+  .departure-plane {
+    position: absolute; left: -22%; bottom: 13%; z-index: 3;
+    font-size: clamp(70px, 10vw, 120px); line-height: 1;
+    filter: drop-shadow(0 12px 8px rgba(53,72,91,.25));
+  }
+  .departure-modal.departing .departure-plane {
+    animation: plane-takeoff 4.2s cubic-bezier(.45,.05,.55,.95) forwards;
+  }
+  .departure-modal.departing .departure-copy {
+    animation: departure-copy .8s ease-out forwards;
+  }
+  @keyframes plane-takeoff {
+    0% { left: -22%; bottom: 13%; transform: rotate(-4deg) scale(.75); }
+    42% { left: 22%; bottom: 21%; transform: rotate(-8deg) scale(.92); }
+    100% { left: 78%; bottom: 58%; transform: rotate(-18deg) scale(.42); }
+  }
+  @keyframes departure-copy {
+    0% { opacity: 0; transform: translateY(-12px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
   .warning-modal {
     position: fixed; inset: 0; z-index: 1100; display: grid; place-items: center;
     padding: 20px; background: rgba(67, 25, 30, .68); backdrop-filter: blur(4px);
@@ -537,6 +607,13 @@ APP_HTML = r"""
         <button id="view-certificate" class="check-certificate hidden" type="button" onclick="viewCertificate()">인증서 보기</button>
       </div>
     </section>
+  </div>
+  <div id="departure-modal" class="departure-modal hidden" role="status" aria-label="비행기 이륙">
+    <p class="departure-copy" id="departure-copy">🧳 짐 싸기 완료! 비행기가 이륙해요 ✈️</p>
+    <div class="airport-sun" aria-hidden="true"></div>
+    <div class="airport-tower" aria-hidden="true"></div>
+    <div class="runway" aria-hidden="true"></div>
+    <div class="departure-plane" aria-hidden="true">✈️</div>
   </div>
   <div id="overweight-modal" class="warning-modal hidden" role="alertdialog"
        aria-modal="true" aria-labelledby="overweight-title" aria-describedby="overweight-message">
@@ -882,12 +959,41 @@ function returnToSelection() {
   document.getElementById("suitcase-picker").classList.remove("hidden");
 }
 
-function closeCertificate() {
-  document.getElementById("certificate-modal").classList.add("hidden");
+function closeCertificate(startDeparture = true) {
+  const modal = document.getElementById("certificate-modal");
+  if (modal.classList.contains("hidden")) return;
+  const certificate = modal.querySelector(".certificate");
+  if (!startDeparture) {
+    modal.classList.add("hidden");
+    certificate.classList.remove("folding");
+    return;
+  }
+  certificate.classList.remove("folding");
+  void certificate.offsetWidth;
+  certificate.classList.add("folding");
+  window.setTimeout(() => {
+    modal.classList.add("hidden");
+    certificate.classList.remove("folding");
+    showDeparture();
+  }, 700);
 }
 
 function closeCertificateFromBackdrop(event) {
   if (event.target === event.currentTarget) closeCertificate();
+}
+
+function showDeparture() {
+  const departure = document.getElementById("departure-modal");
+  departure.classList.remove("hidden");
+  departure.classList.remove("departing");
+  void departure.offsetWidth;
+  departure.classList.add("departing");
+  document.getElementById("departure-copy").textContent =
+    `🧳 ${studentName} 친구의 짐 싸기 완료! 비행기가 이륙해요 ✈️`;
+  window.setTimeout(() => {
+    departure.classList.remove("departing");
+    departure.classList.add("hidden");
+  }, 5000);
 }
 
 function closeCheckModal() {
@@ -1071,7 +1177,7 @@ function newChallenge() {
     }
   }
   bag = [];
-  closeCertificate();
+  closeCertificate(false);
   closeOverweightWarning();
   wasOverweight = false;
   renderBag();
@@ -1161,8 +1267,10 @@ document.getElementById("item-grid").addEventListener("pointermove", moveConveyo
 document.getElementById("item-grid").addEventListener("pointerup", stopConveyorDrag);
 document.getElementById("item-grid").addEventListener("pointercancel", stopConveyorDrag);
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape") closeCertificate();
-  if (event.key === "Escape") closeCheckModal();
+  if (event.key === "Escape") {
+    closeCertificate();
+    closeCheckModal();
+  }
 });
 renderSuitcaseOptions();
 renderDestinationOptions();
