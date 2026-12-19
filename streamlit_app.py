@@ -632,7 +632,7 @@ APP_HTML = r"""
           <button type="button" data-difficulty="easy" onclick="setDifficulty('easy')" aria-pressed="false">쉬움</button>
           <button type="button" data-difficulty="normal" class="active" onclick="setDifficulty('normal')" aria-pressed="true">보통</button>
           <button type="button" data-difficulty="challenge" onclick="setDifficulty('challenge')" aria-pressed="false">도전</button>
-          <small id="difficulty-description">짐은 첫째·둘째 자리 · 목표는 첫째 자리</small>
+          <small id="difficulty-description">정수 kg 목표</small>
         </div>
       </div>
       <div id="custom-setting" class="target-setting hidden">
@@ -881,6 +881,11 @@ function weightText(hundredths) {
   return `${formatted} kg`;
 }
 
+function targetWeightText(hundredths) {
+  if (mode === "challenge" && difficulty === "easy") return `${hundredths / 100} kg`;
+  return weightText(hundredths);
+}
+
 function randomSample(items, count) {
   if (items.length < count) throw new Error("미션을 만들 수 있는 짐이 부족합니다.");
   const shuffled = items.slice();
@@ -918,7 +923,11 @@ function generateChallenge(level, previousTarget = null) {
           ...randomSample(hundredthsSlots, hundredthsCount)
         ];
     const target = selectedItems.reduce((sum, [, item]) => sum + item.weight, 0);
-    const hasExpectedPrecision = level === "challenge" ? target % 10 !== 0 : target % 10 === 0;
+    const hasExpectedPrecision = level === "easy"
+      ? target % 100 === 0
+      : level === "normal"
+        ? target % 10 === 0
+        : target % 10 !== 0;
     if (
       target > 0 &&
       target <= 2000 &&
@@ -1317,6 +1326,7 @@ function renderItems() {
   document.getElementById("conveyor-track").innerHTML =
     `<div class="conveyor-group">${cards}</div>` +
     `<div class="conveyor-group" aria-hidden="true">${visualCopy}</div>`;
+  document.getElementById("conveyor-track").style.left = "0px";
 }
 
 function updateItemAvailability() {
@@ -1366,11 +1376,11 @@ function updateDisplay(itemAdded = false) {
   updateItemAvailability();
   document.getElementById("problem-copy").textContent =
     mode === "challenge"
-      ? `목표 ${weightText(target)}`
+      ? `목표 ${targetWeightText(target)}`
       : `내 목표 ${weightText(target)}`;
   document.getElementById("destination-banner").textContent =
     `✈️ ${DESTINATIONS[selectedDestination].city} · ${DESTINATIONS[selectedDestination].country}`;
-  document.getElementById("target-weight").textContent = weightText(target);
+  document.getElementById("target-weight").textContent = targetWeightText(target);
   document.getElementById("feedback").className = "feedback near";
   document.getElementById("feedback").textContent =
     "다 담았나요? 정답을 확인하세요.";
@@ -1380,7 +1390,7 @@ function updateDisplay(itemAdded = false) {
     const answerIds = currentChallenge.items;
     const calculation = answerIds.map(id => weightText(ITEMS[id].weight)).join(" + ");
     const names = answerIds.map(id => `${ITEMS[id].name} ${weightText(ITEMS[id].weight)}`).join(" + ");
-    document.getElementById("answer").textContent = `${names} = ${calculation} = ${weightText(target)}`;
+    document.getElementById("answer").textContent = `${names} = ${calculation} = ${targetWeightText(target)}`;
   }
 }
 
@@ -1421,9 +1431,9 @@ function updateDifficultyButtons() {
     button.setAttribute("aria-pressed", String(isSelected));
   });
   document.getElementById("difficulty-description").textContent = {
-    easy: "첫째 자리만",
-    normal: "짐은 첫째·둘째 자리 · 목표는 첫째 자리",
-    challenge: "둘째 자리 위주 · 목표도 둘째 자리"
+    easy: "정수 kg 목표",
+    normal: "소수 첫째 자리 목표",
+    challenge: "소수 둘째 자리 목표"
   }[difficulty];
 }
 
@@ -1526,7 +1536,10 @@ function startConveyorDrag(event) {
 function moveConveyor(event) {
   if (event.pointerId !== conveyorPointerId) return;
   const track = document.getElementById("conveyor-track");
-  track.style.left = `${conveyorStartOffset + event.clientX - conveyorStartX}px`;
+  const loopWidth = track.querySelector(".conveyor-group").getBoundingClientRect().width;
+  const offset = conveyorStartOffset + event.clientX - conveyorStartX;
+  const wrappedOffset = -(((-offset % loopWidth) + loopWidth) % loopWidth);
+  track.style.left = `${wrappedOffset}px`;
 }
 
 function stopConveyorDrag(event) {
