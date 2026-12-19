@@ -631,7 +631,7 @@ APP_HTML = r"""
         <strong>무게 맞추기</strong>
         <div class="mode-buttons" style="margin-top:9px">
           <button id="challenge-mode" class="active" onclick="setMode('challenge')">🎯 문제 풀기</button>
-          <button id="custom-mode" onclick="setMode('custom')">✏️ 목표 바꾸기</button>
+          <button id="custom-mode" onclick="setMode('custom')">✏️ 내 목표 정해보기</button>
         </div>
         <div id="difficulty-controls" class="difficulty-controls" role="group" aria-label="문제 난이도">
           <strong>난이도</strong>
