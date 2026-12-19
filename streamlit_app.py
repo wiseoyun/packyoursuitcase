@@ -425,13 +425,30 @@ APP_HTML = r"""
     font-family: "Jua", "Apple SD Gothic Neo", sans-serif;
   }
   .certificate.folding {
-    transform-origin: bottom center;
-    animation: certificate-fold .72s ease-in forwards;
+    transform-origin: center bottom;
+    animation: certificate-fold 1.35s cubic-bezier(.6,-.15,.35,1.25) forwards;
+  }
+  .certificate.folding::after {
+    position: absolute; inset: 0; z-index: 2; display: grid; place-items: center;
+    border-radius: inherit; color: #fff; content: "✦  ✧  ✦"; font-size: 42px;
+    text-shadow: 0 0 12px #fff, 0 0 30px #f4c84e;
+    background: linear-gradient(125deg, transparent 34%, rgba(255,255,255,.92) 49%, rgba(255,218,112,.58) 52%, transparent 66%);
+    background-size: 250% 100%;
+    pointer-events: none;
+    animation: certificate-sparkle 1.35s ease-out forwards;
   }
   @keyframes certificate-fold {
-    0% { opacity: 1; transform: perspective(900px) rotateX(0) scaleY(1); }
-    55% { opacity: 1; transform: perspective(900px) rotateX(32deg) scaleY(.48); }
-    100% { opacity: 0; transform: perspective(900px) rotateX(62deg) scaleY(.08) translateY(55px); }
+    0% { opacity: 1; transform: perspective(1000px) rotateX(0) rotateY(0) scale(1); }
+    22% { opacity: 1; transform: perspective(1000px) rotateX(12deg) scale(.98,.9); }
+    44% { opacity: 1; transform: perspective(1000px) rotateX(-17deg) rotateY(-8deg) scale(.94,.65); }
+    66% { opacity: 1; transform: perspective(1000px) rotateX(26deg) rotateY(9deg) scale(.78,.4); }
+    84% { opacity: .9; transform: perspective(1000px) rotateX(-14deg) rotateY(16deg) scale(.5,.2) translateY(-18px); }
+    100% { opacity: 0; filter: drop-shadow(0 0 22px #ffe58d); transform: perspective(1000px) rotateX(65deg) rotateY(25deg) scale(.08) translateY(-85px); }
+  }
+  @keyframes certificate-sparkle {
+    0% { opacity: 0; background-position: -180% 0; }
+    35% { opacity: 1; }
+    100% { opacity: 0; background-position: 180% 0; }
   }
   .departure-modal {
     position: fixed; inset: 0; z-index: 1200; display: grid;
@@ -480,10 +497,24 @@ APP_HTML = r"""
     filter: drop-shadow(0 12px 8px rgba(53,72,91,.25));
   }
   .departure-modal.departing .departure-plane {
-    animation: plane-takeoff 4.2s cubic-bezier(.45,.05,.55,.95) forwards;
+    animation: plane-takeoff 2.65s cubic-bezier(.45,.05,.55,.95) forwards;
   }
   .departure-modal.departing .departure-copy {
     animation: departure-copy .8s ease-out forwards;
+  }
+  .departure-continue {
+    position: absolute; bottom: 28px; z-index: 5;
+    padding: 13px 22px; border: 3px solid rgba(255,255,255,.9);
+    border-radius: 99px; color: #fff; background: #627da4;
+    box-shadow: 0 5px 0 #405b7f, 0 0 24px rgba(255,255,255,.55);
+    font-size: 18px; font-weight: 900;
+  }
+  .departure-modal.ready .departure-continue {
+    animation: departure-button-pop .45s cubic-bezier(.2,1.5,.5,1) both;
+  }
+  @keyframes departure-button-pop {
+    from { opacity: 0; transform: translateY(16px) scale(.8); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
   }
   @keyframes plane-takeoff {
     0% { left: -22%; bottom: 13%; transform: rotate(-4deg) scale(.75); }
@@ -715,9 +746,9 @@ APP_HTML = r"""
   <div id="certificate-modal" class="certificate-modal hidden" role="dialog"
        aria-modal="true" aria-labelledby="certificate-title" onclick="closeCertificateFromBackdrop(event)">
     <section class="certificate">
-      <button class="certificate-close" aria-label="확인서 닫기" onclick="closeCertificate()">×</button>
+      <button class="certificate-close" aria-label="짐 목록서 닫기" onclick="closeCertificate()">×</button>
       <p class="certificate-ribbon">✦ 여행 준비 끝 ✦</p>
-      <h3 id="certificate-title">내 여행 짐 확인서</h3>
+      <h3 id="certificate-title">내 짐 목록서</h3>
       <p id="certificate-date" class="certificate-date"></p>
       <p id="certificate-destination" class="certificate-destination"></p>
       <p class="certificate-copy">내가 챙긴 짐</p>
@@ -737,16 +768,17 @@ APP_HTML = r"""
       <p id="check-message" class="check-message"></p>
       <div class="check-actions">
         <button class="check-dismiss" type="button" onclick="closeCheckModal()">다시 해보기</button>
-        <button id="view-certificate" class="check-certificate hidden" type="button" onclick="viewCertificate()">확인서 보기</button>
+        <button id="view-certificate" class="check-certificate hidden" type="button" onclick="viewCertificate()">짐 목록서 보기</button>
       </div>
     </section>
   </div>
-  <div id="departure-modal" class="departure-modal hidden" role="status" aria-label="비행기가 떠나요">
+  <div id="departure-modal" class="departure-modal hidden" role="dialog" aria-modal="true" aria-labelledby="departure-copy">
     <p class="departure-copy" id="departure-copy">여행을 떠나요! ✈️</p>
     <div class="airport-sun" aria-hidden="true"></div>
     <div class="airport-tower" aria-hidden="true"></div>
     <div class="runway" aria-hidden="true"></div>
     <div class="departure-plane" aria-hidden="true">✈️</div>
+    <button class="departure-continue hidden" type="button" onclick="continueFromDeparture()">여행 계속하기</button>
   </div>
   <div id="overweight-modal" class="warning-modal hidden" role="alertdialog"
        aria-modal="true" aria-labelledby="overweight-title" aria-describedby="overweight-message">
@@ -1239,6 +1271,7 @@ function closeCertificate(startDeparture = true) {
   const modal = document.getElementById("certificate-modal");
   if (modal.classList.contains("hidden")) return;
   const certificate = modal.querySelector(".certificate");
+  if (certificate.classList.contains("folding")) return;
   if (!startDeparture) {
     modal.classList.add("hidden");
     certificate.classList.remove("folding");
@@ -1252,7 +1285,7 @@ function closeCertificate(startDeparture = true) {
     modal.classList.add("hidden");
     certificate.classList.remove("folding");
     showDeparture();
-  }, 700);
+  }, 1350);
 }
 
 function closeCertificateFromBackdrop(event) {
@@ -1261,16 +1294,26 @@ function closeCertificateFromBackdrop(event) {
 
 function showDeparture() {
   const departure = document.getElementById("departure-modal");
+  const continueButton = departure.querySelector(".departure-continue");
   departure.classList.remove("hidden");
-  departure.classList.remove("departing");
+  departure.classList.remove("departing", "ready");
+  continueButton.classList.add("hidden");
   void departure.offsetWidth;
   departure.classList.add("departing");
   document.getElementById("departure-copy").textContent =
     `${studentName} 친구, 여행을 떠나요! ✈️${takeoffSoundError}`;
   window.setTimeout(() => {
     departure.classList.remove("departing");
-    departure.classList.add("hidden");
-  }, 5000);
+    continueButton.classList.remove("hidden");
+    departure.classList.add("ready");
+    continueButton.focus();
+  }, 2650);
+}
+
+function continueFromDeparture() {
+  document.getElementById("departure-modal").classList.add("hidden");
+  document.getElementById("departure-modal").classList.remove("departing", "ready");
+  document.getElementById("check-answer").focus();
 }
 
 function closeCheckModal() {
@@ -1323,7 +1366,7 @@ function viewCertificate() {
   `).join("");
   document.getElementById("certificate-weight").textContent = weightText(total);
   document.getElementById("certificate-title").textContent =
-    `${studentName} 친구의 여행 짐 확인서`;
+    `${studentName} 친구의 짐 목록서`;
   document.getElementById("certificate-destination").textContent =
     `✈️ 여행지: ${DESTINATIONS[selectedDestination].city}, ${DESTINATIONS[selectedDestination].country}`;
   document.getElementById("certificate-date").textContent =
