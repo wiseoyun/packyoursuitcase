@@ -632,7 +632,7 @@ APP_HTML = r"""
           <button type="button" data-difficulty="easy" onclick="setDifficulty('easy')" aria-pressed="false">쉬움</button>
           <button type="button" data-difficulty="normal" class="active" onclick="setDifficulty('normal')" aria-pressed="true">보통</button>
           <button type="button" data-difficulty="challenge" onclick="setDifficulty('challenge')" aria-pressed="false">도전</button>
-          <small id="difficulty-description">첫째·둘째 자리 혼합</small>
+          <small id="difficulty-description">짐은 첫째·둘째 자리 · 목표는 첫째 자리</small>
         </div>
       </div>
       <div id="custom-setting" class="target-setting hidden">
@@ -918,11 +918,12 @@ function generateChallenge(level, previousTarget = null) {
           ...randomSample(hundredthsSlots, hundredthsCount)
         ];
     const target = selectedItems.reduce((sum, [, item]) => sum + item.weight, 0);
+    const hasExpectedPrecision = level === "challenge" ? target % 10 !== 0 : target % 10 === 0;
     if (
       target > 0 &&
       target <= 2000 &&
       target !== previousTarget &&
-      (level !== "challenge" || target % 10 !== 0)
+      hasExpectedPrecision
     ) {
       return { target, items: selectedItems.map(([id]) => id) };
     }
@@ -1421,7 +1422,7 @@ function updateDifficultyButtons() {
   });
   document.getElementById("difficulty-description").textContent = {
     easy: "첫째 자리만",
-    normal: "첫째·둘째 자리 혼합",
+    normal: "짐은 첫째·둘째 자리 · 목표는 첫째 자리",
     challenge: "둘째 자리 위주 · 목표도 둘째 자리"
   }[difficulty];
 }
