@@ -299,6 +299,12 @@ APP_HTML = r"""
   .stat { padding: 13px; border-radius: 16px; background: #f8f4fc; text-align: center; }
   .stat-label { display: block; color: #756a82; font-size: 13px; font-weight: 700; }
   .stat-value { display: block; margin-top: 4px; font-size: 23px; font-weight: 900; }
+  .calculation-notes { display: block; margin-top: 16px; }
+  .calculation-notes textarea {
+    display: block; width: 100%; min-height: 100px; margin-top: 7px; padding: 10px 12px;
+    border: 2px solid #dfd5e8; border-radius: 12px; font: inherit; resize: vertical;
+  }
+  .calculation-notes small { display: block; margin-top: 5px; color: #756c80; }
   .progress-track { height: 13px; margin-top: 13px; overflow: hidden; border-radius: 99px; background: #eee8f2; }
   .progress-bar { width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #86d6aa, #ffc766); transition: width .25s; }
   .feedback { margin: 14px 0 0; padding: 12px 14px; border-radius: 14px; font-weight: 800; }
@@ -635,6 +641,11 @@ APP_HTML = r"""
       <summary>💡 정답 조합 보기</summary>
       <p id="answer" class="answer"></p>
     </details>
+    <label class="calculation-notes" for="calculation-notes">
+      📝 내 계산 적어보기
+      <textarea id="calculation-notes" rows="3" placeholder="예: 1.0 + 0.9 + 0.3" spellcheck="false"></textarea>
+      <small>자유롭게 계산식을 적어 보세요. 정답 판정에는 사용되지 않아요.</small>
+    </label>
   </section>
   </div>
 
