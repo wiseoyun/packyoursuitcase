@@ -497,7 +497,7 @@ APP_HTML = r"""
     filter: drop-shadow(0 12px 8px rgba(53,72,91,.25));
   }
   .departure-modal.departing .departure-plane {
-    animation: plane-takeoff 2.65s cubic-bezier(.45,.05,.55,.95) forwards;
+    animation: plane-takeoff 2s cubic-bezier(.45,.05,.55,.95) forwards;
   }
   .departure-modal.departing .departure-copy {
     animation: departure-copy .8s ease-out forwards;
@@ -778,7 +778,7 @@ APP_HTML = r"""
     <div class="airport-tower" aria-hidden="true"></div>
     <div class="runway" aria-hidden="true"></div>
     <div class="departure-plane" aria-hidden="true">✈️</div>
-    <button class="departure-continue hidden" type="button" onclick="continueFromDeparture()">여행 계속하기</button>
+    <button class="departure-continue hidden" type="button" onclick="returnToStart()">여행 계속하기</button>
   </div>
   <div id="overweight-modal" class="warning-modal hidden" role="alertdialog"
        aria-modal="true" aria-labelledby="overweight-title" aria-describedby="overweight-message">
@@ -1307,13 +1307,56 @@ function showDeparture() {
     continueButton.classList.remove("hidden");
     departure.classList.add("ready");
     continueButton.focus();
-  }, 2650);
+  }, 2000);
 }
 
-function continueFromDeparture() {
-  document.getElementById("departure-modal").classList.add("hidden");
-  document.getElementById("departure-modal").classList.remove("departing", "ready");
-  document.getElementById("check-answer").focus();
+function returnToStart() {
+  const departure = document.getElementById("departure-modal");
+  departure.classList.add("hidden");
+  departure.classList.remove("departing", "ready");
+  document.getElementById("certificate-modal").classList.add("hidden");
+  document.querySelector("#certificate-modal .certificate").classList.remove("folding");
+  closeCheckModal();
+  closeOverweightWarning();
+
+  if (musicTimer !== null) window.clearInterval(musicTimer);
+  musicTimer = null;
+  musicStep = 0;
+  if (musicMaster && audioContext) {
+    musicMaster.gain.setTargetAtTime(musicEnabled ? 0.07 : 0.0001, audioContext.currentTime, 0.04);
+  }
+
+  mode = "challenge";
+  difficulty = "normal";
+  currentChallenge = generateChallenge(difficulty);
+  bag = [];
+  wasOverweight = false;
+  studentName = "";
+
+  document.getElementById("suitcase-picker").classList.remove("hidden");
+  document.getElementById("passport-screen").classList.add("hidden");
+  document.getElementById("game-screen").classList.add("hidden");
+  document.getElementById("student-name").value = "";
+  document.getElementById("passport-name-preview").textContent = "여행자 이름";
+  document.getElementById("passport-suitcase").textContent = "";
+  document.getElementById("passport-destination").textContent = "";
+  document.getElementById("traveler-welcome").textContent = "여행자";
+  document.getElementById("traveler-mission").textContent = "짐을 골라 담아 봐요!";
+  document.getElementById("custom-target").value = "5.00";
+  document.getElementById("calculation-notes").value = "";
+  document.getElementById("music-status").textContent =
+    musicEnabled ? "여행지를 골라 보세요." : "음악 꺼짐";
+
+  renderBag();
+  setMode("challenge");
+  updateDifficultyButtons();
+  selectedSuitcase = null;
+  selectedDestination = null;
+  renderSuitcaseOptions();
+  renderDestinationOptions();
+  updateStartButton();
+  updateSuitcaseArtwork();
+  document.querySelector("#suitcase-options button").focus();
 }
 
 function closeCheckModal() {
