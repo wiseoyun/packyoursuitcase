@@ -746,9 +746,9 @@ APP_HTML = r"""
   <div id="certificate-modal" class="certificate-modal hidden" role="dialog"
        aria-modal="true" aria-labelledby="certificate-title" onclick="closeCertificateFromBackdrop(event)">
     <section class="certificate">
-      <button class="certificate-close" aria-label="짐 목록서 닫기" onclick="closeCertificate()">×</button>
+      <button class="certificate-close" aria-label="수하물 확인서 닫기" onclick="closeCertificate()">×</button>
       <p class="certificate-ribbon">✦ 여행 준비 끝 ✦</p>
-      <h3 id="certificate-title">내 짐 목록서</h3>
+      <h3 id="certificate-title">내 수하물 확인서</h3>
       <p id="certificate-date" class="certificate-date"></p>
       <p id="certificate-destination" class="certificate-destination"></p>
       <p class="certificate-copy">내가 챙긴 짐</p>
@@ -768,7 +768,7 @@ APP_HTML = r"""
       <p id="check-message" class="check-message"></p>
       <div class="check-actions">
         <button class="check-dismiss" type="button" onclick="closeCheckModal()">다시 해보기</button>
-        <button id="view-certificate" class="check-certificate hidden" type="button" onclick="viewCertificate()">짐 목록서 보기</button>
+        <button id="view-certificate" class="check-certificate hidden" type="button" onclick="viewCertificate()">수하물 확인서 보기</button>
       </div>
     </section>
   </div>
@@ -1366,7 +1366,7 @@ function viewCertificate() {
   `).join("");
   document.getElementById("certificate-weight").textContent = weightText(total);
   document.getElementById("certificate-title").textContent =
-    `${studentName} 친구의 짐 목록서`;
+    `${studentName} 친구의 수하물 확인서`;
   document.getElementById("certificate-destination").textContent =
     `✈️ 여행지: ${DESTINATIONS[selectedDestination].city}, ${DESTINATIONS[selectedDestination].country}`;
   document.getElementById("certificate-date").textContent =
