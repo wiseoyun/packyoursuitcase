@@ -7,58 +7,51 @@ import streamlit.components.v1 as components
 st.set_page_config(page_title="꼬마 여행단의 캐리어 챌린지", page_icon="🧳", layout="wide")
 
 ITEMS = {
-    "book": {"name": "책", "weight": 7, "color": "#ffd166"},
-    "shirt": {"name": "티셔츠", "weight": 8, "color": "#ff8fab"},
-    "pants": {"name": "바지", "weight": 12, "color": "#8ecae6"},
-    "shoes": {"name": "운동화", "weight": 16, "color": "#b8e0a5"},
-    "towel": {"name": "수건", "weight": 5, "color": "#cdb4db"},
-    "bottle": {"name": "물병", "weight": 10, "color": "#90dbf4"},
-    "camera": {"name": "카메라", "weight": 9, "color": "#adb5bd"},
-    "hat": {"name": "모자", "weight": 3, "color": "#f4a261"},
-    "charger": {"name": "충전기", "weight": 3, "color": "#c3aed6"},
-    "umbrella": {"name": "우산", "weight": 8, "color": "#90be6d"},
-    "backpack": {"name": "배낭", "weight": 25, "color": "#f4a261"},
-    "coat": {"name": "겨울 외투", "weight": 21, "color": "#9db4d8"},
-    "toiletry": {"name": "세면도구", "weight": 12, "color": "#a8dadc"},
-    "pajamas": {"name": "잠옷", "weight": 11, "color": "#cdb4db"},
-    "tablet": {"name": "태블릿", "weight": 6, "color": "#adb5bd"},
-    "teddy": {"name": "곰 인형", "weight": 14, "color": "#d9a679"},
-    "headphones": {"name": "헤드폰", "weight": 4, "color": "#b8b8d1"},
-    "sunglasses": {"name": "선글라스", "weight": 2, "color": "#f6bd60"},
-    "socks": {"name": "양말", "weight": 6, "color": "#ffd6a5"},
-    "shirt_dry": {"name": "운동복", "weight": 9, "color": "#9bf6d5"},
-    "shampoo": {"name": "샴푸", "weight": 13, "color": "#caf0f8"},
-    "sunscreen": {"name": "선크림", "weight": 7, "color": "#ffe066"},
-    "washbag": {"name": "세면 파우치", "weight": 15, "color": "#e4c1f9"},
-    "passport": {"name": "여권", "weight": 1, "color": "#90cdf4"},
-    "notebook": {"name": "여행 노트", "weight": 8, "color": "#caffbf"},
-    "sandwich": {"name": "샌드위치", "weight": 5, "color": "#ffc9c9"},
-    "apple": {"name": "사과", "weight": 3, "color": "#ffadad"},
-    "fan": {"name": "휴대용 선풍기", "weight": 11, "color": "#bde0fe"},
-    "beachball": {"name": "비치볼", "weight": 15, "color": "#ffca8a"},
-    "guidebook": {"name": "여행 책자", "weight": 18, "color": "#bdb2ff"},
-    "swimwear": {"name": "수영복", "weight": 14, "color": "#ffafcc"},
-    "flask": {"name": "보온병", "weight": 12, "color": "#a0c4ff"},
-    "firstaid": {"name": "응급 키트", "weight": 10, "color": "#ffb3c1"},
-    "powerbank": {"name": "보조 배터리", "weight": 17, "color": "#b9fbc0"},
-    "earbuds": {"name": "이어폰", "weight": 4, "color": "#c5b9ff"},
-    "watch": {"name": "손목시계", "weight": 2, "color": "#a5d8ff"},
-    "keys": {"name": "열쇠", "weight": 1, "color": "#d8d8d8"},
-    "slippers": {"name": "실내화", "weight": 9, "color": "#ffddd2"},
-    "gloves": {"name": "장갑", "weight": 5, "color": "#cce3de"},
-    "map": {"name": "지도", "weight": 4, "color": "#fff1a8"},
-    "perfume": {"name": "향수", "weight": 6, "color": "#d0bdf4"},
-    "scarf": {"name": "목도리", "weight": 8, "color": "#fec89a"},
-    "raincoat": {"name": "우비", "weight": 19, "color": "#99d98c"},
-    "binoculars": {"name": "쌍안경", "weight": 20, "color": "#7ea6d8"},
+    "book": {"name": "책", "weight": 70, "color": "#ffd166"},
+    "shirt": {"name": "티셔츠", "weight": 35, "color": "#ff8fab"},
+    "pants": {"name": "바지", "weight": 125, "color": "#8ecae6"},
+    "shoes": {"name": "운동화", "weight": 160, "color": "#b8e0a5"},
+    "towel": {"name": "수건", "weight": 55, "color": "#cdb4db"},
+    "bottle": {"name": "물병", "weight": 100, "color": "#90dbf4"},
+    "camera": {"name": "카메라", "weight": 95, "color": "#adb5bd"},
+    "hat": {"name": "모자", "weight": 30, "color": "#f4a261"},
+    "charger": {"name": "충전기", "weight": 38, "color": "#c3aed6"},
+    "umbrella": {"name": "우산", "weight": 80, "color": "#90be6d"},
+    "backpack": {"name": "배낭", "weight": 227, "color": "#f4a261"},
+    "coat": {"name": "겨울 외투", "weight": 210, "color": "#9db4d8"},
+    "toiletry": {"name": "세면도구", "weight": 120, "color": "#a8dadc"},
+    "pajamas": {"name": "잠옷", "weight": 113, "color": "#cdb4db"},
+    "tablet": {"name": "태블릿", "weight": 60, "color": "#adb5bd"},
+    "teddy": {"name": "곰 인형", "weight": 147, "color": "#d9a679"},
+    "headphones": {"name": "헤드폰", "weight": 40, "color": "#b8b8d1"},
+    "sunglasses": {"name": "선글라스", "weight": 20, "color": "#f6bd60"},
+    "socks": {"name": "양말", "weight": 60, "color": "#ffd6a5"},
+    "shirt_dry": {"name": "운동복", "weight": 90, "color": "#9bf6d5"},
+    "shampoo": {"name": "샴푸", "weight": 135, "color": "#caf0f8"},
+    "sunscreen": {"name": "선크림", "weight": 70, "color": "#ffe066"},
+    "washbag": {"name": "세면 파우치", "weight": 152, "color": "#e4c1f9"},
+    "passport": {"name": "여권", "weight": 10, "color": "#90cdf4"},
+    "notebook": {"name": "여행 노트", "weight": 80, "color": "#caffbf"},
+    "sandwich": {"name": "샌드위치", "weight": 45, "color": "#ffc9c9"},
+    "apple": {"name": "사과", "weight": 30, "color": "#ffadad"},
+    "fan": {"name": "휴대용 선풍기", "weight": 110, "color": "#bde0fe"},
+    "beachball": {"name": "비치볼", "weight": 150, "color": "#ffca8a"},
+    "guidebook": {"name": "여행 책자", "weight": 185, "color": "#bdb2ff"},
+    "swimwear": {"name": "수영복", "weight": 145, "color": "#ffafcc"},
+    "flask": {"name": "보온병", "weight": 120, "color": "#a0c4ff"},
+    "firstaid": {"name": "응급 키트", "weight": 100, "color": "#ffb3c1"},
+    "powerbank": {"name": "보조 배터리", "weight": 178, "color": "#b9fbc0"},
+    "earbuds": {"name": "이어폰", "weight": 40, "color": "#c5b9ff"},
+    "watch": {"name": "손목시계", "weight": 20, "color": "#a5d8ff"},
+    "keys": {"name": "열쇠", "weight": 10, "color": "#d8d8d8"},
+    "slippers": {"name": "실내화", "weight": 85, "color": "#ffddd2"},
+    "gloves": {"name": "장갑", "weight": 50, "color": "#cce3de"},
+    "map": {"name": "지도", "weight": 42, "color": "#fff1a8"},
+    "perfume": {"name": "향수", "weight": 68, "color": "#d0bdf4"},
+    "scarf": {"name": "목도리", "weight": 80, "color": "#fec89a"},
+    "raincoat": {"name": "우비", "weight": 193, "color": "#99d98c"},
+    "binoculars": {"name": "쌍안경", "weight": 205, "color": "#7ea6d8"},
 }
-
-CHALLENGES = [
-    {"target": 50, "items": ["coat", "pants", "bottle", "book"]},
-    {"target": 70, "items": ["backpack", "coat", "shoes", "umbrella"]},
-    {"target": 83, "items": ["backpack", "coat", "shoes", "pants", "tablet", "hat"]},
-    {"target": 65, "items": ["backpack", "shoes", "pants", "bottle", "sunglasses"]},
-]
 
 APP_HTML = r"""
 <!doctype html>
@@ -111,6 +104,9 @@ APP_HTML = r"""
   }
   .target-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
   .mode-buttons { display: flex; gap: 8px; }
+  .difficulty-controls { display: flex; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .difficulty-controls button { padding: 7px 10px; font-size: 13px; }
+  .difficulty-controls small { flex-basis: 100%; color: #756c80; }
   button {
     border: 0; border-radius: 13px; padding: 10px 15px; color: #443850;
     background: #f3edf7; font: inherit; font-family: "Jua", "Apple SD Gothic Neo", sans-serif;
@@ -579,10 +575,17 @@ APP_HTML = r"""
           <button id="challenge-mode" class="active" onclick="setMode('challenge')">🎯 미션 도전</button>
           <button id="custom-mode" onclick="setMode('custom')">✏️ 목표 직접 정하기</button>
         </div>
+        <div id="difficulty-controls" class="difficulty-controls" role="group" aria-label="미션 난이도">
+          <strong>난이도</strong>
+          <button type="button" data-difficulty="easy" onclick="setDifficulty('easy')" aria-pressed="false">쉬움</button>
+          <button type="button" data-difficulty="normal" class="active" onclick="setDifficulty('normal')" aria-pressed="true">보통</button>
+          <button type="button" data-difficulty="challenge" onclick="setDifficulty('challenge')" aria-pressed="false">도전</button>
+          <small id="difficulty-description">소수 첫째 자리와 둘째 자리 짐이 섞여 나와요.</small>
+        </div>
       </div>
       <div id="custom-setting" class="target-setting hidden">
         <label for="custom-target">목표 무게</label>
-        <input id="custom-target" type="number" min="0" max="10" step="0.1" value="5.0">
+        <input id="custom-target" type="number" min="0" max="10" step="0.01" value="5.00">
         <span>kg</span>
       </div>
       <button id="new-problem" class="new-problem" onclick="newChallenge()">🎲 새 미션</button>
@@ -604,6 +607,11 @@ APP_HTML = r"""
     <section class="panel">
       <h2>🧳 <span id="selected-suitcase-name">내 캐리어</span></h2>
       <p class="hint">짐을 끌어오면 캐리어 입이 열려요. 넣은 짐은 다시 끌어낼 수 있어요.</p>
+      <label class="calculation-notes" for="calculation-notes">
+        📝 내 계산 적어보기
+        <textarea id="calculation-notes" rows="3" placeholder="예: 1.0 + 0.9 + 0.3" spellcheck="false"></textarea>
+        <small>자유롭게 계산식을 적어 보세요. 정답 판정에는 사용되지 않아요.</small>
+      </label>
       <div id="suitcase-zone" class="suitcase-zone"
            ondragover="allowDrop(event)" ondragleave="leaveDrop(event)" ondrop="dropOnBag(event)">
         <div id="suitcase-visual" class="suitcase-visual">
@@ -641,11 +649,6 @@ APP_HTML = r"""
       <summary>💡 정답 조합 보기</summary>
       <p id="answer" class="answer"></p>
     </details>
-    <label class="calculation-notes" for="calculation-notes">
-      📝 내 계산 적어보기
-      <textarea id="calculation-notes" rows="3" placeholder="예: 1.0 + 0.9 + 0.3" spellcheck="false"></textarea>
-      <small>자유롭게 계산식을 적어 보세요. 정답 판정에는 사용되지 않아요.</small>
-    </label>
   </section>
   </div>
 
@@ -701,7 +704,6 @@ APP_HTML = r"""
 
 <script>
 const ITEMS = __ITEM_DATA__;
-const CHALLENGES = __CHALLENGE_DATA__;
 const SUITCASES = [
   { name: "구름 탐험대", motif: "☁️", pattern: "clouds", main: "#b9a5e5", inside: "#8f78cf", lid: "#d4c7f1", accent: "#7059b4" },
   { name: "파도 여행자", motif: "🌊", pattern: "waves", main: "#7fc8e8", inside: "#529dbd", lid: "#b7e7f6", accent: "#28627b" },
@@ -803,7 +805,8 @@ const ITEM_ART = {
 };
 
 let mode = "challenge";
-let challengeIndex = Math.floor(Math.random() * CHALLENGES.length);
+let difficulty = "normal";
+let currentChallenge = generateChallenge(difficulty);
 let bag = [];
 let dragging = null;
 let selectedSuitcase = null;
@@ -821,8 +824,71 @@ let musicTimer = null;
 let musicStep = 0;
 let takeoffSoundError = "";
 
-function weightText(tenths) {
-  return `${Math.floor(tenths / 10)}.${tenths % 10} kg`;
+function weightText(hundredths) {
+  const formatted = (hundredths / 100).toFixed(2).replace(/(\.\d)0$/, "$1");
+  return `${formatted} kg`;
+}
+
+function randomSample(items, count) {
+  if (items.length < count) throw new Error("미션을 만들 수 있는 짐이 부족합니다.");
+  const shuffled = items.slice();
+  for (let index = shuffled.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(Math.random() * (index + 1));
+    [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+  }
+  return shuffled.slice(0, count);
+}
+
+function generateChallenge(level) {
+  const availableItems = Object.entries(ITEMS);
+  const tenthsItems = availableItems.filter(([, item]) => item.weight % 10 === 0);
+  const hundredthsItems = availableItems.filter(([, item]) => item.weight % 10 !== 0);
+  let selectedItems;
+
+  if (level === "easy") {
+    selectedItems = randomSample(tenthsItems, 4);
+  } else if (level === "normal") {
+    selectedItems = [
+      ...randomSample(tenthsItems, 2),
+      ...randomSample(hundredthsItems, 2)
+    ];
+  } else if (level === "challenge") {
+    const validHundredthsCombos = [];
+    for (let first = 0; first < hundredthsItems.length - 3; first += 1) {
+      for (let second = first + 1; second < hundredthsItems.length - 2; second += 1) {
+        for (let third = second + 1; third < hundredthsItems.length - 1; third += 1) {
+          for (let fourth = third + 1; fourth < hundredthsItems.length; fourth += 1) {
+            const combo = [
+              hundredthsItems[first],
+              hundredthsItems[second],
+              hundredthsItems[third],
+              hundredthsItems[fourth]
+            ];
+            const comboWeight = combo.reduce((sum, [, item]) => sum + item.weight, 0);
+            const compatibleTenthsItems = tenthsItems.filter(
+              ([, item]) => comboWeight + item.weight <= 1000
+            );
+            if (comboWeight % 10 !== 0 && compatibleTenthsItems.length) {
+              validHundredthsCombos.push({ combo, compatibleTenthsItems });
+            }
+          }
+        }
+      }
+    }
+    if (!validHundredthsCombos.length) {
+      throw new Error("도전 미션에 필요한 소수 둘째 자리 짐 조합이 없습니다.");
+    }
+    const challengeCombo = randomSample(validHundredthsCombos, 1)[0];
+    selectedItems = [
+      ...challengeCombo.combo,
+      ...randomSample(challengeCombo.compatibleTenthsItems, 1)
+    ];
+  } else {
+    throw new Error(`알 수 없는 미션 난이도입니다: ${level}`);
+  }
+
+  const target = selectedItems.reduce((sum, [, item]) => sum + item.weight, 0);
+  return { target, items: selectedItems.map(([id]) => id) };
 }
 
 function itemImage(id) {
@@ -1196,7 +1262,10 @@ function viewCertificate() {
 }
 
 function renderItems() {
-  const cards = Object.keys(ITEMS).map(id => `
+  const visibleItems = Object.keys(ITEMS).filter(id =>
+    mode !== "challenge" || difficulty !== "easy" || ITEMS[id].weight % 10 === 0
+  );
+  const cards = visibleItems.map(id => `
     <article class="item-card" data-item-id="${id}" draggable="true" aria-label="${ITEMS[id].name} ${weightText(ITEMS[id].weight)}"
       ondragstart="startDrag(event, 'tray', '${id}')">
       <div class="item-art" style="background:${ITEMS[id].color}">${itemImage(id)}</div>
@@ -1242,10 +1311,10 @@ function renderBag() {
 }
 
 function currentTarget() {
-  if (mode === "challenge") return CHALLENGES[challengeIndex].target;
+  if (mode === "challenge") return currentChallenge.target;
   const entered = Number(document.getElementById("custom-target").value);
   if (!Number.isFinite(entered)) return 0;
-  return Math.max(0, Math.min(100, Math.round(entered * 10)));
+  return Math.max(0, Math.min(1000, Math.round(entered * 100)));
 }
 
 function updateDisplay(itemAdded = false) {
@@ -1269,7 +1338,7 @@ function updateDisplay(itemAdded = false) {
 
   document.getElementById("answer-box").classList.toggle("hidden", mode !== "challenge");
   if (mode === "challenge") {
-    const answerIds = CHALLENGES[challengeIndex].items;
+    const answerIds = currentChallenge.items;
     const calculation = answerIds.map(id => weightText(ITEMS[id].weight)).join(" + ");
     const names = answerIds.map(id => `${ITEMS[id].name} ${weightText(ITEMS[id].weight)}`).join(" + ");
     document.getElementById("answer").textContent = `${names} = ${calculation} = ${weightText(target)}`;
@@ -1287,8 +1356,36 @@ function setMode(nextMode) {
   document.getElementById("challenge-mode").classList.toggle("active", mode === "challenge");
   document.getElementById("custom-mode").classList.toggle("active", mode === "custom");
   document.getElementById("custom-setting").classList.toggle("hidden", mode !== "custom");
+  document.getElementById("difficulty-controls").classList.toggle("hidden", mode !== "challenge");
   document.getElementById("new-problem").classList.toggle("hidden", mode !== "challenge");
+  renderItems();
   updateDisplay();
+}
+
+function setDifficulty(nextDifficulty) {
+  if (mode !== "challenge" || difficulty === nextDifficulty) return;
+  difficulty = nextDifficulty;
+  currentChallenge = generateChallenge(difficulty);
+  bag = [];
+  closeOverweightWarning();
+  wasOverweight = false;
+  renderItems();
+  renderBag();
+  updateDifficultyButtons();
+  updateDisplay();
+}
+
+function updateDifficultyButtons() {
+  document.querySelectorAll("[data-difficulty]").forEach(button => {
+    const isSelected = button.dataset.difficulty === difficulty;
+    button.classList.toggle("active", isSelected);
+    button.setAttribute("aria-pressed", String(isSelected));
+  });
+  document.getElementById("difficulty-description").textContent = {
+    easy: "소수 첫째 자리(0.1kg 단위) 짐만 나와요.",
+    normal: "소수 첫째 자리와 둘째 자리 짐이 섞여 나와요.",
+    challenge: "정답 조합에 소수 둘째 자리 짐이 주로 포함되고, 목표도 둘째 자리까지 나와요."
+  }[difficulty];
 }
 
 function addItem(id) {
@@ -1320,12 +1417,7 @@ function clearBag() {
 }
 
 function newChallenge() {
-  if (CHALLENGES.length > 1) {
-    const previousIndex = challengeIndex;
-    while (challengeIndex === previousIndex) {
-      challengeIndex = Math.floor(Math.random() * CHALLENGES.length);
-    }
-  }
+  currentChallenge = generateChallenge(difficulty);
   bag = [];
   closeCertificate(false);
   closeOverweightWarning();
@@ -1350,6 +1442,7 @@ function newChallenge() {
   renderSuitcaseOptions();
   renderDestinationOptions();
   updateSuitcaseArtwork();
+  updateDifficultyButtons();
   updateStartButton();
 }
 
@@ -1446,7 +1539,6 @@ document.getElementById("warning-dismiss").addEventListener("click", closeOverwe
 
 APP_HTML = (
     APP_HTML.replace("__ITEM_DATA__", json.dumps(ITEMS, ensure_ascii=False))
-    .replace("__CHALLENGE_DATA__", json.dumps(CHALLENGES, ensure_ascii=False))
 )
 
 components.html(APP_HTML, height=1280, scrolling=True)
