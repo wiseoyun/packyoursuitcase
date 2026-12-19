@@ -148,9 +148,6 @@ APP_HTML = r"""
     border-radius: 12px; font: inherit; font-weight: 700;
   }
   .problem-copy { margin: 14px 0 0; font-size: 18px; font-weight: 700; }
-  .hint-area { margin-top: 8px; }
-  .hint-button { padding: 7px 11px; color: #5a4d76; background: #f0eafe; font-size: 13px; }
-  .hint-list { margin: 7px 0 0; padding-left: 22px; color: #665c75; line-height: 1.5; }
   .suitcase-options {
     display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 10px; margin-top: 14px;
@@ -376,13 +373,6 @@ APP_HTML = r"""
     margin-top: 13px; color: #614c2a; font-weight: 800;
   }
   .certificate-total strong { font-size: 21px; }
-  .practice-summary {
-    max-width: 520px; margin: 16px auto 0; padding: 12px 14px;
-    border-radius: 14px; color: #5c526b; background: #f5efff; text-align: left;
-  }
-  .practice-summary h4 { margin: 0 0 5px; color: #554478; }
-  .practice-summary p { margin: 0; font-size: 13px; line-height: 1.5; }
-  .practice-summary ul { margin: 8px 0 0; padding-left: 22px; line-height: 1.6; }
   .certificate-signoff { margin: 18px 0 0; color: #7b6540; font-weight: 700; }
   .feedback.limit { color: #9c5735; background: #fff0df; }
   .check-modal {
@@ -656,10 +646,6 @@ APP_HTML = r"""
       <button id="new-problem" class="new-problem" onclick="newChallenge()">🎲 새 문제</button>
     </div>
     <p id="problem-copy" class="problem-copy"></p>
-    <div id="hint-area" class="hint-area">
-      <button id="hint-button" class="hint-button" type="button" onclick="showHint()">💡 힌트 보기 (0/3)</button>
-      <ol id="hint-list" class="hint-list hidden" aria-live="polite"></ol>
-    </div>
     <p id="destination-banner" class="destination-banner"></p>
   </section>
 
@@ -735,11 +721,6 @@ APP_HTML = r"""
         <span>짐의 전체 무게</span>
         <strong id="certificate-weight"></strong>
       </div>
-      <section class="practice-summary" aria-labelledby="practice-summary-title">
-        <h4 id="practice-summary-title">다시 연습하면 좋은 부분</h4>
-        <p>짐을 고른 결과를 보고 알려줘요. 실제로 헷갈린 부분과 다를 수 있어요.</p>
-        <ul id="practice-summary-list"></ul>
-      </section>
       <p class="certificate-signoff">신나는 여행을 떠나요! ✈️</p>
     </section>
   </div>
@@ -884,9 +865,6 @@ const ITEM_ART = {
 let mode = "challenge";
 let difficulty = "normal";
 let currentChallenge = generateChallenge(difficulty);
-let hintsUsed = 0;
-let incorrectAttempts = 0;
-let practiceCounts = { carry: 0, decimalPlaces: 0, hundredths: 0, compare: 0 };
 let bag = [];
 let dragging = null;
 let selectedSuitcase = null;
@@ -1234,8 +1212,6 @@ function startPacking(event) {
     return;
   }
   nameInput.setCustomValidity("");
-  incorrectAttempts = 0;
-  practiceCounts = { carry: 0, decimalPlaces: 0, hundredths: 0, compare: 0 };
   document.getElementById("traveler-welcome").textContent =
     `✨ ${studentName} 친구, 출발해요!`;
   document.getElementById("traveler-mission").textContent = "짐을 골라 담아 봐요!";
@@ -1308,59 +1284,6 @@ function showCheckModal(isMatch) {
   document.getElementById("check-modal").classList.remove("hidden");
 }
 
-function recordIncorrectAnswer() {
-  const weights = bag.map(id => ITEMS[id].weight);
-  if (!weights.length) return;
-
-  incorrectAttempts += 1;
-  const decimalPlaces = new Set(weights.map(weight =>
-    weight % 100 === 0 ? 0 : weight % 10 === 0 ? 1 : 2
-  ));
-  const hundredthsTotal = weights.reduce((sum, weight) => sum + weight % 10, 0);
-  const carryToTenths = Math.floor(hundredthsTotal / 10);
-  const tenthsTotal = weights.reduce(
-    (sum, weight) => sum + Math.floor(weight / 10) % 10,
-    carryToTenths
-  );
-  const hasCarry = carryToTenths > 0 || Math.floor(tenthsTotal / 10) > 0;
-  const hasMixedDecimalPlaces = decimalPlaces.size > 1;
-  const hasHundredths = weights.some(weight => weight % 10 !== 0);
-
-  if (hasCarry) practiceCounts.carry += 1;
-  if (hasMixedDecimalPlaces) practiceCounts.decimalPlaces += 1;
-  if (hasHundredths) practiceCounts.hundredths += 1;
-  if (!hasCarry && !hasMixedDecimalPlaces && !hasHundredths) {
-    practiceCounts.compare += 1;
-  }
-}
-
-function renderPracticeSummary() {
-  const summaryList = document.getElementById("practice-summary-list");
-  summaryList.replaceChildren();
-
-  if (!incorrectAttempts) {
-    const item = document.createElement("li");
-    item.textContent = "틀린 답 없이 맞혔어요. 정말 잘했어요!";
-    summaryList.append(item);
-    return;
-  }
-
-  const labels = {
-    carry: "받아올림이 있는 계산을 다시 살펴봐요",
-    decimalPlaces: "소수점 자리를 맞춰 더해 봐요",
-    hundredths: "소수 둘째 자리 계산을 연습해 봐요",
-    compare: "전체 무게와 목표 무게를 비교해 봐요"
-  };
-  const topics = Object.entries(practiceCounts)
-    .filter(([, count]) => count > 0)
-    .sort((left, right) => right[1] - left[1]);
-  for (const [topic, count] of topics) {
-    const item = document.createElement("li");
-    item.textContent = `${labels[topic]} · ${count}번`;
-    summaryList.append(item);
-  }
-}
-
 function checkAnswer() {
   const target = currentTarget();
   const total = bag.reduce((sum, id) => sum + ITEMS[id].weight, 0);
@@ -1372,7 +1295,6 @@ function checkAnswer() {
   }
   const isMatch = target === total;
   if (!isMatch) {
-    recordIncorrectAnswer();
     showCheckModal(false);
     document.getElementById("check-message").textContent = total > target
       ? "목표보다 짐이 무거워요. 짐을 조금 빼 볼까요?"
@@ -1396,7 +1318,6 @@ function viewCertificate() {
     `✈️ 여행지: ${DESTINATIONS[selectedDestination].city}, ${DESTINATIONS[selectedDestination].country}`;
   document.getElementById("certificate-date").textContent =
     new Date().toLocaleDateString("ko-KR", { year: "numeric", month: "long", day: "numeric" });
-  renderPracticeSummary();
   document.getElementById("certificate-modal").classList.remove("hidden");
 }
 
@@ -1485,35 +1406,6 @@ function updateDisplay(itemAdded = false) {
   }
 }
 
-function showHint() {
-  if (mode !== "challenge" || hintsUsed >= 3) return;
-  const itemId = currentChallenge.items[hintsUsed];
-  if (!itemId) throw new Error("미션 힌트에 필요한 짐 정보가 없습니다.");
-
-  hintsUsed += 1;
-  const hint = document.createElement("li");
-  hint.textContent = `힌트 ${hintsUsed}: ${ITEMS[itemId].name} · ${weightText(ITEMS[itemId].weight)}`;
-  const hintList = document.getElementById("hint-list");
-  hintList.append(hint);
-  hintList.classList.remove("hidden");
-
-  const hintButton = document.getElementById("hint-button");
-  hintButton.textContent = hintsUsed === 3
-    ? "💡 힌트를 다 썼어요 (3/3)"
-    : `💡 힌트 보기 (${hintsUsed}/3)`;
-  hintButton.disabled = hintsUsed === 3;
-}
-
-function resetHints() {
-  hintsUsed = 0;
-  const hintButton = document.getElementById("hint-button");
-  hintButton.disabled = false;
-  hintButton.textContent = "💡 힌트 보기 (0/3)";
-  const hintList = document.getElementById("hint-list");
-  hintList.textContent = "";
-  hintList.classList.add("hidden");
-}
-
 function draw() {
   renderItems();
   renderBag();
@@ -1526,7 +1418,6 @@ function setMode(nextMode) {
   document.getElementById("custom-mode").classList.toggle("active", mode === "custom");
   document.getElementById("custom-setting").classList.toggle("hidden", mode !== "custom");
   document.getElementById("difficulty-controls").classList.toggle("hidden", mode !== "challenge");
-  document.getElementById("hint-area").classList.toggle("hidden", mode !== "challenge");
   document.getElementById("new-problem").classList.toggle("hidden", mode !== "challenge");
   renderItems();
   updateDisplay();
@@ -1536,7 +1427,6 @@ function setDifficulty(nextDifficulty) {
   if (mode !== "challenge" || difficulty === nextDifficulty) return;
   difficulty = nextDifficulty;
   currentChallenge = generateChallenge(difficulty, currentChallenge.target);
-  resetHints();
   bag = [];
   closeOverweightWarning();
   wasOverweight = false;
@@ -1589,7 +1479,6 @@ function clearBag() {
 
 function newChallenge() {
   currentChallenge = generateChallenge(difficulty, currentChallenge.target);
-  resetHints();
   bag = [];
   closeCertificate(false);
   closeOverweightWarning();
