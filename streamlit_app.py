@@ -247,7 +247,7 @@ APP_HTML = r"""
   .conveyor-window::before {
     position: absolute; top: 7px; left: 10px; padding: 4px 8px;
     border-radius: 5px; color: #f9f4c8; background: #37445c;
-    content: "✈  공항 · 짐 맡기는 곳"; font-size: 10px;
+    content: "✈  AIRPORT · BAGGAGE CHECK-IN"; font-size: 10px;
     font-weight: 900; letter-spacing: .06em;
   }
   .conveyor-track {
@@ -545,7 +545,7 @@ APP_HTML = r"""
     </div>
     <div class="airport-decor" aria-hidden="true">
       <span class="hero-plane">✈️</span>
-      <div class="departure-board">탑승구 03<strong>출발 준비</strong></div>
+      <div class="departure-board">GATE 03<strong>BOARDING</strong></div>
     </div>
     <button id="music-toggle" class="music-control" type="button" aria-pressed="true">
       🔊 음악 켜짐
