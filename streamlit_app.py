@@ -65,13 +65,13 @@ APP_HTML = r"""
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-  @import url("https://fonts.googleapis.com/css2?family=Gamja+Flower&family=Jua&display=swap");
+  @import url("https://fonts.googleapis.com/css2?family=Jua&display=swap");
   * { box-sizing: border-box; }
   body {
     margin: 0;
     color: #332b44;
     background: linear-gradient(180deg, #d8efff 0%, #f5fbff 48%, #dce5ed 48%, #cbd6df 100%);
-    font-family: "Gamja Flower", "Apple SD Gothic Neo", "Malgun Gothic", cursive;
+    font-family: "Jua", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   }
   .app { max-width: 1440px; margin: 0 auto; padding: 24px 26px 34px; }
   .hero {
@@ -422,7 +422,7 @@ APP_HTML = r"""
   .warning-message,
   .traveler-banner-copy span,
   .answer {
-    font-family: "Gamja Flower", "Apple SD Gothic Neo", cursive;
+    font-family: "Jua", "Apple SD Gothic Neo", sans-serif;
   }
   .certificate.folding {
     transform-origin: bottom center;
@@ -563,7 +563,7 @@ APP_HTML = r"""
           <h3 id="learning-brief-title">이번 여행에서 뭘 해볼까요?</h3>
           <p class="learning-brief-intro">짐 무게를 소수로 더하고 빼서 목표 무게를 맞춰요. 계산을 적고 알맞은 짐을 찾아봐요.</p>
         </div>
-        <span class="learning-brief-stamp">5학년<br>수학 여행</span>
+        <span class="learning-brief-stamp">GRADE 5<br>MATH ADVENTURE</span>
       </div>
       <div class="learning-brief-grid">
         <section class="learning-brief-card" aria-labelledby="learning-goals-title">
