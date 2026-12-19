@@ -102,6 +102,28 @@ APP_HTML = r"""
     border-radius: 22px; background: #fff;
     box-shadow: 0 4px 0 #f4eee8;
   }
+  .learning-brief {
+    margin: 14px 0 18px; padding: 17px;
+    border: 2px dashed #8bbbd0; border-radius: 18px;
+    background: linear-gradient(120deg, #effaff, #fff8e9);
+  }
+  .learning-brief-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .learning-brief-kicker { color: #47798e; font-size: 13px; font-weight: 900; }
+  .learning-brief h3 {
+    margin: 3px 0 4px; color: #4e6382;
+    font-family: "Jua", "Apple SD Gothic Neo", sans-serif; font-size: 21px;
+  }
+  .learning-brief-intro { margin: 0; color: #665c75; line-height: 1.5; }
+  .learning-brief-stamp {
+    flex: 0 0 auto; padding: 6px 9px; transform: rotate(2deg);
+    border: 2px solid #e8ad68; border-radius: 8px; color: #986333;
+    background: #fff8e9; font-size: 12px; font-weight: 900; text-align: center;
+  }
+  .learning-brief-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; margin-top: 12px; }
+  .learning-brief-card { padding: 11px 13px; border: 1px solid #dce8ed; border-radius: 13px; background: rgba(255, 255, 255, .86); }
+  .learning-brief-card h4 { margin: 0 0 6px; color: #596781; font-size: 15px; }
+  .learning-brief-card ul, .learning-brief-card ol { margin: 0; padding-left: 21px; color: #665c75; line-height: 1.55; }
+  .learning-brief-card li + li { margin-top: 3px; }
   .target-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
   .mode-buttons { display: flex; gap: 8px; }
   .difficulty-controls { display: flex; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
@@ -493,6 +515,9 @@ APP_HTML = r"""
     .hero-badge { flex-basis: 58px; height: 58px; font-size: 35px; }
     .airport-decor { display: none; }
     .music-control { margin-left: 0; padding: 8px 10px; font-size: 12px; }
+    .learning-brief { padding: 13px; }
+    .learning-brief-grid { grid-template-columns: 1fr; }
+    .learning-brief-stamp { font-size: 10px; }
     .suitcase-options { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
     .destination-options { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
     .destination-option { padding: 8px 6px; }
@@ -510,7 +535,7 @@ APP_HTML = r"""
     <div class="hero-badge" aria-hidden="true">🧳</div>
     <div>
       <h1>꼬마 여행단의 캐리어 챌린지!</h1>
-      <p>공항 수하물 벨트에서 짐을 골라 담고, 목표 무게를 직접 계산해 봐요. ✈️</p>
+      <p>짐을 골라 목표 무게에 맞춰요. ✈️</p>
     </div>
     <div class="airport-decor" aria-hidden="true">
       <span class="hero-plane">✈️</span>
@@ -520,11 +545,38 @@ APP_HTML = r"""
       🔊 여행 음악 켜짐
     </button>
   </header>
-  <p id="music-status" class="music-status" role="status">여행지를 선택하면 그곳만의 여행 음악이 시작돼요.</p>
+  <p id="music-status" class="music-status" role="status">여행지를 선택하세요.</p>
 
   <section id="suitcase-picker" class="panel">
     <h2>🧳 여행 캐리어를 골라요!</h2>
-    <p class="hint">캐리어 디자인과 해외 여행지를 하나씩 골라 여행을 시작해요!</p>
+    <p class="hint">캐리어와 여행지를 선택하세요.</p>
+    <aside class="learning-brief" aria-labelledby="learning-brief-title">
+      <div class="learning-brief-header">
+        <div>
+          <span class="learning-brief-kicker">✈️ 오늘의 탑승 안내 · 수학 미션</span>
+          <h3 id="learning-brief-title">이번 여행에서 무엇을 배울까요?</h3>
+          <p class="learning-brief-intro">짐 무게를 소수로 더하고 빼며 목표 무게를 맞춰요. 계산식을 직접 적고, 알맞은 짐 조합을 찾아보세요.</p>
+        </div>
+        <span class="learning-brief-stamp">FLIGHT<br>GRADE 5</span>
+      </div>
+      <div class="learning-brief-grid">
+        <section class="learning-brief-card" aria-labelledby="learning-goals-title">
+          <h4 id="learning-goals-title">🎯 배울 내용</h4>
+          <ul>
+            <li>0.35kg + 1.25kg처럼 소수가 있는 무게를 계산해요.</li>
+            <li>짐의 합과 목표 무게를 비교하고 계산을 확인해요.</li>
+          </ul>
+        </section>
+        <section class="learning-brief-card" aria-labelledby="learning-steps-title">
+          <h4 id="learning-steps-title">🛫 이용 순서</h4>
+          <ol>
+            <li>캐리어와 여행지를 고르고 여권에 이름을 써요.</li>
+            <li>난이도를 선택한 뒤 벨트에서 짐을 골라요.</li>
+            <li>계산식을 적고 목표 무게 확인 버튼을 눌러요.</li>
+          </ol>
+        </section>
+      </div>
+    </aside>
     <div id="suitcase-options" class="suitcase-options"></div>
     <h2 class="destination-heading">✈️ 어디로 떠날까요?</h2>
     <div id="destination-options" class="destination-options"></div>
@@ -534,43 +586,43 @@ APP_HTML = r"""
   </section>
 
   <section id="passport-screen" class="panel hidden" aria-labelledby="passport-heading">
-    <h2 id="passport-heading">🛂 여행 여권을 만들어요!</h2>
-    <p class="hint">여권에 이름을 적으면 짐 싸기를 시작할 수 있어요.</p>
+    <h2 id="passport-heading">🛂 여권 만들기</h2>
+    <p class="hint">이름을 입력하세요.</p>
     <div class="passport-card">
       <form id="passport-form">
         <div class="passport-stamp" aria-live="polite">
-          <strong id="passport-name-preview">여행자 이름을 작성해 주세요</strong>
+          <strong id="passport-name-preview">여행자 이름</strong>
           <span>TRAVEL</span>
         </div>
         <label class="passport-field" for="student-name">
-          여행자 이름
+          이름
           <input id="student-name" name="student-name" type="text" maxlength="40"
-            autocomplete="name" placeholder="이름을 입력해 주세요" required>
+            autocomplete="name" placeholder="이름" required>
         </label>
         <div class="passport-summary" aria-label="여행 정보">
           <span id="passport-suitcase"></span>
           <span id="passport-destination"></span>
         </div>
         <div class="passport-actions">
-          <button id="passport-back" class="passport-back" type="button">선택 화면으로 돌아가기</button>
-          <button class="passport-submit" type="submit">여권 만들고 짐 싸기 시작! ✈️</button>
+          <button id="passport-back" class="passport-back" type="button">뒤로</button>
+          <button class="passport-submit" type="submit">여행 시작 ✈️</button>
         </div>
       </form>
     </div>
   </section>
 
   <div id="game-screen" class="hidden">
-  <section class="traveler-banner" aria-label="여행자 환영 인사">
+  <section class="traveler-banner" aria-label="여행자 정보">
     <div class="traveler-banner-copy">
-      <strong id="traveler-welcome">즐거운 여행을 준비해요!</strong>
-      <span id="traveler-mission">이름을 확인하고 캐리어에 짐을 담아 봐요.</span>
+      <strong id="traveler-welcome">여행자</strong>
+      <span id="traveler-mission">짐을 챙겨 보세요!</span>
     </div>
     <div class="traveler-badge" aria-hidden="true">🧳</div>
   </section>
   <section class="panel">
     <div class="target-row">
       <div>
-        <strong>어떤 미션을 할까요?</strong>
+        <strong>미션 선택</strong>
         <div class="mode-buttons" style="margin-top:9px">
           <button id="challenge-mode" class="active" onclick="setMode('challenge')">🎯 미션 도전</button>
           <button id="custom-mode" onclick="setMode('custom')">✏️ 목표 직접 정하기</button>
@@ -580,12 +632,12 @@ APP_HTML = r"""
           <button type="button" data-difficulty="easy" onclick="setDifficulty('easy')" aria-pressed="false">쉬움</button>
           <button type="button" data-difficulty="normal" class="active" onclick="setDifficulty('normal')" aria-pressed="true">보통</button>
           <button type="button" data-difficulty="challenge" onclick="setDifficulty('challenge')" aria-pressed="false">도전</button>
-          <small id="difficulty-description">소수 첫째 자리와 둘째 자리 짐이 섞여 나와요.</small>
+          <small id="difficulty-description">첫째·둘째 자리 혼합</small>
         </div>
       </div>
       <div id="custom-setting" class="target-setting hidden">
         <label for="custom-target">목표 무게</label>
-        <input id="custom-target" type="number" min="0" max="10" step="0.01" value="5.00">
+        <input id="custom-target" type="number" min="0" max="20" step="0.01" value="5.00">
         <span>kg</span>
       </div>
       <button id="new-problem" class="new-problem" onclick="newChallenge()">🎲 새 미션</button>
@@ -597,7 +649,7 @@ APP_HTML = r"""
   <div class="game-grid">
     <section class="panel">
       <h2>🎒 컨베이어 벨트</h2>
-      <p class="hint">짐이 컨베이어 위를 천천히 지나가요. 배경을 좌우로 끌어 짐을 살펴보고, 마음에 드는 짐은 캐리어로 옮겨 담아요. 같은 물건은 최대 2개까지 담을 수 있어요!</p>
+      <p class="hint">짐을 끌거나 + 담기를 눌러 담아요. 같은 짐은 2개까지.</p>
       <div id="item-grid" class="conveyor-window">
         <div id="conveyor-track" class="conveyor-track"></div>
         <div class="conveyor-belt" aria-hidden="true"></div>
@@ -606,11 +658,11 @@ APP_HTML = r"""
 
     <section class="panel">
       <h2>🧳 <span id="selected-suitcase-name">내 캐리어</span></h2>
-      <p class="hint">짐을 끌어오면 캐리어 입이 열려요. 넣은 짐은 다시 끌어낼 수 있어요.</p>
+      <p class="hint">짐을 끌어 담고, 필요 없으면 꺼내세요.</p>
       <label class="calculation-notes" for="calculation-notes">
         📝 내 계산 적어보기
         <textarea id="calculation-notes" rows="3" placeholder="예: 1.0 + 0.9 + 0.3" spellcheck="false"></textarea>
-        <small>자유롭게 계산식을 적어 보세요. 정답 판정에는 사용되지 않아요.</small>
+        <small>메모는 채점하지 않아요.</small>
       </label>
       <div id="suitcase-zone" class="suitcase-zone"
            ondragover="allowDrop(event)" ondragleave="leaveDrop(event)" ondrop="dropOnBag(event)">
@@ -629,11 +681,11 @@ APP_HTML = r"""
             <g id="suitcase-pattern"></g>
           </g>
         </svg>
-        <p class="drop-hint">👇 여기에 물건을 끌어다 놓아요!</p>
+        <p class="drop-hint">👇 여기에 놓기</p>
         <div id="bag-items" class="bag-items"></div>
         </div>
       </div>
-      <button class="clear-button" onclick="clearBag()">🧹 캐리어 비우기</button>
+      <button class="clear-button" onclick="clearBag()">🧹 비우기</button>
     </section>
   </div>
 
@@ -643,7 +695,7 @@ APP_HTML = r"""
       <span class="stat-label">목표 무게</span>
       <strong id="target-weight" class="stat-value">5.0 kg</strong>
     </div>
-    <p id="feedback" class="feedback near" role="status">짐을 다 챙겼으면 확인하기를 눌러 정답인지 살펴보세요!</p>
+    <p id="feedback" class="feedback near" role="status">다 담았나요? 정답을 확인하세요.</p>
     <button id="check-answer" class="check-answer-button" type="button" onclick="checkAnswer()">✅ 목표 무게 확인하기</button>
     <details id="answer-box">
       <summary>💡 정답 조합 보기</summary>
@@ -666,23 +718,23 @@ APP_HTML = r"""
         <span>캐리어 총 무게</span>
         <strong id="certificate-weight"></strong>
       </div>
-      <p class="certificate-signoff">즐겁고 안전한 여행 되세요! ✈️</p>
+      <p class="certificate-signoff">즐거운 여행 되세요! ✈️</p>
     </section>
   </div>
   <div id="check-modal" class="check-modal hidden" role="dialog"
        aria-modal="true" aria-labelledby="check-title">
     <section id="check-card" class="check-card">
       <p id="check-icon" class="check-icon" aria-hidden="true">🧮</p>
-      <h2 id="check-title">정답인지 확인해 볼까요?</h2>
+      <h2 id="check-title">정답 확인</h2>
       <p id="check-message" class="check-message"></p>
       <div class="check-actions">
-        <button class="check-dismiss" type="button" onclick="closeCheckModal()">다시 생각해 볼래요</button>
+        <button class="check-dismiss" type="button" onclick="closeCheckModal()">계속하기</button>
         <button id="view-certificate" class="check-certificate hidden" type="button" onclick="viewCertificate()">인증서 보기</button>
       </div>
     </section>
   </div>
   <div id="departure-modal" class="departure-modal hidden" role="status" aria-label="비행기 이륙">
-    <p class="departure-copy" id="departure-copy">🧳 짐 싸기 완료! 비행기가 이륙해요 ✈️</p>
+    <p class="departure-copy" id="departure-copy">여행 출발! ✈️</p>
     <div class="airport-sun" aria-hidden="true"></div>
     <div class="airport-tower" aria-hidden="true"></div>
     <div class="runway" aria-hidden="true"></div>
@@ -694,9 +746,9 @@ APP_HTML = r"""
       <p class="warning-icon" aria-hidden="true">🚨</p>
       <h2 id="overweight-title">삐빅! 무게 초과!</h2>
       <p id="overweight-message" class="warning-message">
-        캐리어가 목표보다 무거워요!<br>짐을 하나 빼고 다시 계산해 보세요.
+        목표보다 무거워요. 짐을 빼세요.
       </p>
-      <button id="warning-dismiss" class="warning-dismiss" type="button">확인했어요</button>
+      <button id="warning-dismiss" class="warning-dismiss" type="button">확인</button>
       <p id="warning-audio-note" class="warning-audio-note"></p>
     </section>
   </div>
@@ -839,56 +891,43 @@ function randomSample(items, count) {
   return shuffled.slice(0, count);
 }
 
-function generateChallenge(level) {
+function generateChallenge(level, previousTarget = null) {
   const availableItems = Object.entries(ITEMS);
   const tenthsItems = availableItems.filter(([, item]) => item.weight % 10 === 0);
   const hundredthsItems = availableItems.filter(([, item]) => item.weight % 10 !== 0);
-  let selectedItems;
-
-  if (level === "easy") {
-    selectedItems = randomSample(tenthsItems, 4);
-  } else if (level === "normal") {
-    selectedItems = [
-      ...randomSample(tenthsItems, 2),
-      ...randomSample(hundredthsItems, 2)
-    ];
-  } else if (level === "challenge") {
-    const validHundredthsCombos = [];
-    for (let first = 0; first < hundredthsItems.length - 3; first += 1) {
-      for (let second = first + 1; second < hundredthsItems.length - 2; second += 1) {
-        for (let third = second + 1; third < hundredthsItems.length - 1; third += 1) {
-          for (let fourth = third + 1; fourth < hundredthsItems.length; fourth += 1) {
-            const combo = [
-              hundredthsItems[first],
-              hundredthsItems[second],
-              hundredthsItems[third],
-              hundredthsItems[fourth]
-            ];
-            const comboWeight = combo.reduce((sum, [, item]) => sum + item.weight, 0);
-            const compatibleTenthsItems = tenthsItems.filter(
-              ([, item]) => comboWeight + item.weight <= 1000
-            );
-            if (comboWeight % 10 !== 0 && compatibleTenthsItems.length) {
-              validHundredthsCombos.push({ combo, compatibleTenthsItems });
-            }
-          }
-        }
-      }
-    }
-    if (!validHundredthsCombos.length) {
-      throw new Error("도전 미션에 필요한 소수 둘째 자리 짐 조합이 없습니다.");
-    }
-    const challengeCombo = randomSample(validHundredthsCombos, 1)[0];
-    selectedItems = [
-      ...challengeCombo.combo,
-      ...randomSample(challengeCombo.compatibleTenthsItems, 1)
-    ];
-  } else {
+  if (!["easy", "normal", "challenge"].includes(level)) {
     throw new Error(`알 수 없는 미션 난이도입니다: ${level}`);
   }
 
-  const target = selectedItems.reduce((sum, [, item]) => sum + item.weight, 0);
-  return { target, items: selectedItems.map(([id]) => id) };
+  const tenthsSlots = tenthsItems.flatMap(item => [item, item]);
+  const hundredthsSlots = hundredthsItems.flatMap(item => [item, item]);
+  for (let attempt = 0; attempt < 1000; attempt += 1) {
+    const itemCount = level === "easy"
+      ? 8 + Math.floor(Math.random() * 17)
+      : 8 + Math.floor(Math.random() * 13);
+    const hundredthsCount = level === "easy"
+      ? 0
+      : level === "normal"
+        ? Math.ceil(itemCount / 2)
+        : Math.ceil(itemCount * 0.8);
+    const tenthsCount = itemCount - hundredthsCount;
+    const selectedItems = level === "easy"
+      ? randomSample(tenthsSlots, itemCount)
+      : [
+          ...randomSample(tenthsSlots, tenthsCount),
+          ...randomSample(hundredthsSlots, hundredthsCount)
+        ];
+    const target = selectedItems.reduce((sum, [, item]) => sum + item.weight, 0);
+    if (
+      target > 0 &&
+      target <= 2000 &&
+      target !== previousTarget &&
+      (level !== "challenge" || target % 10 !== 0)
+    ) {
+      return { target, items: selectedItems.map(([id]) => id) };
+    }
+  }
+  throw new Error("20kg 이하의 새 미션을 만들 수 없습니다.");
 }
 
 function itemImage(id) {
@@ -934,15 +973,15 @@ function updateStartButton() {
   const ready = selectedSuitcase !== null && selectedDestination !== null;
   startButton.disabled = !ready;
   startButton.textContent = ready
-    ? `${SUITCASES[selectedSuitcase].name} 캐리어로 ${DESTINATIONS[selectedDestination].city} 여행 시작!`
-    : selectedSuitcase === null ? "캐리어 디자인을 골라 주세요" : "여행지를 골라 주세요";
+    ? `${DESTINATIONS[selectedDestination].city} 여행 시작 ✈️`
+    : selectedSuitcase === null ? "캐리어를 고르세요" : "여행지를 고르세요";
 }
 
 function playOverweightAlarm() {
   const AudioContextType = window.AudioContext || window.webkitAudioContext;
   if (!AudioContextType) {
     document.getElementById("warning-audio-note").textContent =
-      "이 브라우저에서는 경고음을 재생할 수 없어요.";
+      "경고음을 재생할 수 없어요.";
     return;
   }
   if (!audioContext) audioContext = new AudioContextType();
@@ -965,7 +1004,7 @@ function playOverweightAlarm() {
     }
   }, () => {
     document.getElementById("warning-audio-note").textContent =
-      "경고음이 재생되지 않아요. 화면 안내를 확인해 주세요.";
+      "경고음을 재생할 수 없어요.";
   });
 }
 
@@ -973,7 +1012,7 @@ function playTakeoffSound(delay = 0.7) {
   takeoffSoundError = "";
   const AudioContextType = window.AudioContext || window.webkitAudioContext;
   if (!AudioContextType) {
-    takeoffSoundError = " 이 브라우저에서는 비행기 소리를 재생할 수 없어요.";
+    takeoffSoundError = " (효과음 미지원)";
     return;
   }
   if (!audioContext) audioContext = new AudioContextType();
@@ -1008,7 +1047,7 @@ function playTakeoffSound(delay = 0.7) {
     source.start(startAt);
     source.stop(startAt + duration);
   }, () => {
-    takeoffSoundError = " 비행기 소리를 재생할 수 없어요.";
+    takeoffSoundError = " (효과음 재생 실패)";
     if (!document.getElementById("departure-modal").classList.contains("hidden")) {
       document.getElementById("departure-copy").textContent += takeoffSoundError;
     }
@@ -1062,7 +1101,7 @@ function startDestinationMusic() {
   const AudioContextType = window.AudioContext || window.webkitAudioContext;
   if (!AudioContextType) {
     document.getElementById("music-status").textContent =
-      "이 브라우저에서는 여행 음악을 재생할 수 없어요.";
+      "여행 음악을 재생할 수 없어요.";
     return;
   }
   if (!audioContext) {
@@ -1078,12 +1117,12 @@ function startDestinationMusic() {
   audioContext.resume().then(() => {
     if (!musicEnabled || selectedDestination !== destination) return;
     document.getElementById("music-status").textContent =
-      `${DESTINATIONS[destination].flag} ${DESTINATIONS[destination].city} 여행 음악 재생 중 · 🔊 버튼으로 끌 수 있어요.`;
+      `${DESTINATIONS[destination].flag} ${DESTINATIONS[destination].city} 음악 재생 중`;
     playMusicStep();
     musicTimer = window.setInterval(playMusicStep, DESTINATION_MUSIC[destination].tempo);
   }, () => {
     document.getElementById("music-status").textContent =
-      "음악을 시작할 수 없어요. 🔊 버튼을 다시 눌러 주세요.";
+      "음악을 재생할 수 없어요.";
   });
 }
 
@@ -1098,14 +1137,14 @@ function toggleMusic() {
     if (musicMaster && audioContext) {
       musicMaster.gain.setTargetAtTime(0.0001, audioContext.currentTime, 0.04);
     }
-    document.getElementById("music-status").textContent = "여행 음악이 꺼져 있어요.";
+    document.getElementById("music-status").textContent = "음악 꺼짐";
     return;
   }
   if (musicMaster && audioContext) {
     musicMaster.gain.setTargetAtTime(0.07, audioContext.currentTime, 0.04);
   }
   if (selectedDestination === null) {
-    document.getElementById("music-status").textContent = "여행지를 선택하면 그곳만의 여행 음악이 시작돼요.";
+    document.getElementById("music-status").textContent = "여행지를 선택하세요.";
   } else {
     startDestinationMusic();
   }
@@ -1154,15 +1193,14 @@ function startPacking(event) {
   const nameInput = document.getElementById("student-name");
   studentName = nameInput.value.trim();
   if (!studentName) {
-    nameInput.setCustomValidity("이름을 입력해 주세요.");
+    nameInput.setCustomValidity("이름을 입력하세요.");
     nameInput.reportValidity();
     return;
   }
   nameInput.setCustomValidity("");
   document.getElementById("traveler-welcome").textContent =
-    `✨ ${studentName} 친구의 여행 짐싸기 ✨`;
-  document.getElementById("traveler-mission").textContent =
-    `${DESTINATIONS[selectedDestination].icon} ${DESTINATIONS[selectedDestination].city} 여행을 위해 캐리어를 준비해 봐요!`;
+    `✨ ${studentName} 여행자님`;
+  document.getElementById("traveler-mission").textContent = "짐을 챙겨 보세요!";
   document.getElementById("passport-screen").classList.add("hidden");
   document.getElementById("game-screen").classList.remove("hidden");
   draw();
@@ -1204,7 +1242,7 @@ function showDeparture() {
   void departure.offsetWidth;
   departure.classList.add("departing");
   document.getElementById("departure-copy").textContent =
-    `🧳 ${studentName} 친구의 짐 싸기 완료! 비행기가 이륙해요 ✈️${takeoffSoundError}`;
+    `${studentName} 여행 출발! ✈️${takeoffSoundError}`;
   window.setTimeout(() => {
     departure.classList.remove("departing");
     departure.classList.add("hidden");
@@ -1221,14 +1259,14 @@ function showCheckModal(isMatch) {
   card.classList.toggle("success", isMatch);
   document.getElementById("check-icon").textContent = isMatch ? "🎉" : "🤔";
   document.getElementById("check-title").textContent =
-    isMatch ? "정답이에요!" : "아직 목표 무게와 달라요";
+    isMatch ? "정답이에요!" : "목표와 달라요";
   document.getElementById("check-message").textContent =
     isMatch
-      ? `${studentName} 친구가 목표 무게에 딱 맞는 짐을 챙겼어요!`
-      : "괜찮아요. 물건을 빼거나 더 담은 뒤 다시 계산하고 확인해 보세요.";
+      ? "목표 무게에 맞췄어요!"
+      : "짐을 조정하고 다시 확인하세요.";
   certificateButton.classList.toggle("hidden", !isMatch);
   document.querySelector("#check-card .check-dismiss").textContent =
-    isMatch ? "다시 짐 보기" : "다시 생각해 볼래요";
+    isMatch ? "짐 다시 보기" : "계속하기";
   document.getElementById("check-modal").classList.remove("hidden");
 }
 
@@ -1238,7 +1276,7 @@ function checkAnswer() {
   if (!bag.length) {
     showCheckModal(false);
     document.getElementById("check-message").textContent =
-      "아직 캐리어에 아무 짐도 없어요. 물건을 담고 확인해 보세요.";
+      "짐을 먼저 담아 주세요.";
     return;
   }
   showCheckModal(target === total);
@@ -1314,7 +1352,7 @@ function currentTarget() {
   if (mode === "challenge") return currentChallenge.target;
   const entered = Number(document.getElementById("custom-target").value);
   if (!Number.isFinite(entered)) return 0;
-  return Math.max(0, Math.min(1000, Math.round(entered * 100)));
+  return Math.max(0, Math.min(2000, Math.round(entered * 100)));
 }
 
 function updateDisplay(itemAdded = false) {
@@ -1327,14 +1365,14 @@ function updateDisplay(itemAdded = false) {
   updateItemAvailability();
   document.getElementById("problem-copy").textContent =
     mode === "challenge"
-      ? `미션: 캐리어 무게를 ${weightText(target)}에 맞춰 보세요!`
-      : `내가 정한 목표는 ${weightText(target)}예요. 물건을 골라 담아 보세요!`;
+      ? `목표 ${weightText(target)}`
+      : `내 목표 ${weightText(target)}`;
   document.getElementById("destination-banner").textContent =
-    `✈️ 여행지: ${DESTINATIONS[selectedDestination].city}, ${DESTINATIONS[selectedDestination].country}`;
+    `✈️ ${DESTINATIONS[selectedDestination].city} · ${DESTINATIONS[selectedDestination].country}`;
   document.getElementById("target-weight").textContent = weightText(target);
   document.getElementById("feedback").className = "feedback near";
   document.getElementById("feedback").textContent =
-    "짐을 다 챙겼으면 확인하기를 눌러 정답인지 살펴보세요!";
+    "다 담았나요? 정답을 확인하세요.";
 
   document.getElementById("answer-box").classList.toggle("hidden", mode !== "challenge");
   if (mode === "challenge") {
@@ -1365,7 +1403,7 @@ function setMode(nextMode) {
 function setDifficulty(nextDifficulty) {
   if (mode !== "challenge" || difficulty === nextDifficulty) return;
   difficulty = nextDifficulty;
-  currentChallenge = generateChallenge(difficulty);
+  currentChallenge = generateChallenge(difficulty, currentChallenge.target);
   bag = [];
   closeOverweightWarning();
   wasOverweight = false;
@@ -1382,9 +1420,9 @@ function updateDifficultyButtons() {
     button.setAttribute("aria-pressed", String(isSelected));
   });
   document.getElementById("difficulty-description").textContent = {
-    easy: "소수 첫째 자리(0.1kg 단위) 짐만 나와요.",
-    normal: "소수 첫째 자리와 둘째 자리 짐이 섞여 나와요.",
-    challenge: "정답 조합에 소수 둘째 자리 짐이 주로 포함되고, 목표도 둘째 자리까지 나와요."
+    easy: "첫째 자리만",
+    normal: "첫째·둘째 자리 혼합",
+    challenge: "둘째 자리 위주 · 목표도 둘째 자리"
   }[difficulty];
 }
 
@@ -1393,7 +1431,7 @@ function addItem(id) {
   if (bag.filter(itemId => itemId === id).length >= 2) {
     const feedback = document.getElementById("feedback");
     feedback.className = "feedback limit";
-    feedback.textContent = `${ITEMS[id].name}은(는) 두 개까지만 담을 수 있어요. 다른 짐을 골라 보세요!`;
+    feedback.textContent = `${ITEMS[id].name}은(는) 2개까지 담을 수 있어요.`;
     return;
   }
   bag.push(id);
@@ -1417,7 +1455,7 @@ function clearBag() {
 }
 
 function newChallenge() {
-  currentChallenge = generateChallenge(difficulty);
+  currentChallenge = generateChallenge(difficulty, currentChallenge.target);
   bag = [];
   closeCertificate(false);
   closeOverweightWarning();
@@ -1437,8 +1475,8 @@ function newChallenge() {
   document.getElementById("game-screen").classList.add("hidden");
   document.getElementById("suitcase-picker").classList.remove("hidden");
   document.getElementById("music-status").textContent = musicEnabled
-    ? "여행지를 선택하면 그곳만의 여행 음악이 시작돼요."
-    : "여행 음악이 꺼져 있어요.";
+    ? "여행지를 선택하세요."
+    : "음악 꺼짐";
   renderSuitcaseOptions();
   renderDestinationOptions();
   updateSuitcaseArtwork();
@@ -1501,7 +1539,7 @@ document.getElementById("student-name").addEventListener("input", event => {
   event.currentTarget.setCustomValidity("");
   const previewName = event.currentTarget.value.trim();
   document.getElementById("passport-name-preview").textContent =
-    previewName ? `여권 소지자 · ${previewName}` : "여행자 이름을 작성해 주세요";
+    previewName ? `여권 소지자 · ${previewName}` : "여행자 이름";
 });
 document.getElementById("item-grid").addEventListener("dragover", event => event.preventDefault());
 document.getElementById("item-grid").addEventListener("drop", dropOnTray);
