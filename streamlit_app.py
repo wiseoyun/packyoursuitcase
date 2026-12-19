@@ -252,7 +252,7 @@ APP_HTML = r"""
   }
   .conveyor-track {
     position: relative; z-index: 1; display: flex; width: max-content;
-    animation: conveyor-move 64s linear infinite;
+    animation: conveyor-move 70s linear infinite;
   }
   .conveyor-group { display: flex; flex: 0 0 auto; gap: 10px; padding-right: 10px; }
   @keyframes conveyor-move { to { transform: translateX(-50%); } }
@@ -269,7 +269,7 @@ APP_HTML = r"""
     position: absolute; right: 0; bottom: 0; left: 0; height: 15px;
     border: 2px solid #796c83; border-radius: 99px;
     background: repeating-linear-gradient(105deg, #c8bdcf 0 12px, #a99caf 12px 24px);
-    animation: belt-roll .7s linear infinite;
+    animation: belt-roll .8s linear infinite;
   }
   @keyframes belt-roll { to { background-position: 24px 0; } }
   .conveyor-belt::before, .conveyor-belt::after {
@@ -282,7 +282,8 @@ APP_HTML = r"""
     display: grid; width: 66px; height: 62px; margin: 0 auto 4px;
     place-items: center; border-radius: 19px;
   }
-  .item-art svg { width: 58px; height: 52px; }
+  .item-art svg { width: 58px; height: 52px; overflow: visible; }
+  .item-art svg path { stroke-linecap: round; stroke-linejoin: round; }
   .item-name { display: block; overflow: hidden; font-size: 13px; font-weight: 800; text-overflow: ellipsis; white-space: nowrap; }
   .item-weight { display: block; margin-top: 2px; color: #766d7f; font-size: 12px; }
   .add-button { width: 100%; margin-top: 7px; padding: 7px 4px; border-radius: 10px; color: #fff; background: #58a987; font-size: 12px; }
@@ -306,8 +307,8 @@ APP_HTML = r"""
   }
   .suitcase-zone:not(.empty) .drop-hint { display: none; }
   .bag-items {
-    position: absolute; top: 53%; right: 17%; left: 17%; z-index: 2;
-    display: flex; height: 39%; justify-content: center; align-content: flex-start;
+    position: absolute; top: 50%; right: 17%; left: 17%; z-index: 2;
+    display: flex; height: 38%; justify-content: center; align-content: flex-start;
     gap: 4px; overflow-y: auto; flex-wrap: wrap;
   }
   .bag-item {
@@ -672,12 +673,13 @@ APP_HTML = r"""
       <div id="suitcase-zone" class="suitcase-zone"
            ondragover="allowDrop(event)" ondragleave="leaveDrop(event)" ondrop="dropOnBag(event)">
         <div id="suitcase-visual" class="suitcase-visual">
-        <svg class="suitcase-art" viewBox="0 0 240 145" role="img" aria-label="선택한 여행 캐리어 그림">
+        <svg class="suitcase-art" viewBox="0 0 240 155" role="img" aria-label="선택한 여행 캐리어 그림">
           <path id="suitcase-handle" d="M92 33V20c0-9 7-15 16-15h25c9 0 16 6 16 15v13h-12V21c0-3-2-5-5-5h-23c-3 0-5 2-5 5v12z" fill="#8067c7"/>
+          <circle cx="48" cy="139" r="8" fill="#51486a"/>
+          <circle cx="184" cy="139" r="8" fill="#51486a"/>
           <path id="suitcase-shell" d="M20 53Q20 42 32 39l82-17 84 17q12 3 12 14v68q0 12-12 14l-78 12-88-14q-12-2-12-14z" fill="#b9a5e5" stroke="#7059b4" stroke-width="4"/>
           <path id="suitcase-inside" d="M22 56l91 18 94-18v61l-94 16-91-16z" fill="#8f78cf" stroke="#7059b4" stroke-width="4"/>
           <path d="M113 74v59M52 62v63M174 63v61" stroke="#d8cdf2" stroke-width="4" stroke-linecap="round"/>
-          <path d="M43 139v5m144-5v5" stroke="#51486a" stroke-width="7" stroke-linecap="round"/>
           <circle cx="39" cy="111" r="4" fill="#ffe08a"/><circle cx="190" cy="107" r="4" fill="#ffe08a"/>
           <path d="M110 91h10" stroke="#ffe08a" stroke-width="5" stroke-linecap="round"/>
           <g id="suitcase-lid">
@@ -703,7 +705,8 @@ APP_HTML = r"""
     <p id="feedback" class="feedback near" role="status">짐을 다 골랐나요? 무게를 확인해 봐요.</p>
     <button id="check-answer" class="check-answer-button" type="button" onclick="checkAnswer()">✅ 무게가 맞는지 보기</button>
     <details id="answer-box">
-      <summary>💡 맞는 짐 조합 보기</summary>
+      <summary>💡 맞는 짐 조합 예시</summary>
+      <p class="hint">아래는 한 가지 예시예요. 짐 개수는 달라도 전체 무게가 맞으면 정답이에요.</p>
       <p id="answer" class="answer"></p>
     </details>
   </section>
@@ -832,7 +835,7 @@ const ITEM_ART = {
   tablet: '<rect x="23" y="10" width="56" height="66" rx="8" fill="#596273" stroke="#303744" stroke-width="4"/><rect x="29" y="17" width="44" height="51" rx="3" fill="#9be0ef"/><circle cx="51" cy="72" r="2" fill="#fff"/>',
   teddy: '<circle cx="31" cy="24" r="12" fill="#d9a679" stroke="#76543d" stroke-width="4"/><circle cx="71" cy="24" r="12" fill="#d9a679" stroke="#76543d" stroke-width="4"/><circle cx="51" cy="39" r="27" fill="#e8bd92" stroke="#76543d" stroke-width="4"/><ellipse cx="51" cy="48" rx="14" ry="10" fill="#f7e0c3"/><circle cx="42" cy="37" r="3" fill="#3c3028"/><circle cx="60" cy="37" r="3" fill="#3c3028"/><path d="M48 47q3-4 6 0-3 5-6 0z" fill="#79513a"/><path d="M32 63q19 17 38 0v13H32z" fill="#d9a679" stroke="#76543d" stroke-width="3"/>',
   headphones: '<path d="M23 48V37q0-29 28-29t28 29v11" fill="none" stroke="#514d63" stroke-width="8" stroke-linecap="round"/><rect x="15" y="41" width="19" height="29" rx="8" fill="#b8b8d1" stroke="#514d63" stroke-width="4"/><rect x="66" y="41" width="19" height="29" rx="8" fill="#b8b8d1" stroke="#514d63" stroke-width="4"/>',
-  sunglasses: '<path d="M14 30h32l-3 24q-2 9-13 9T17 53zm40 0h32l-3 23q-2 10-13 10T57 54zM46 37h8m-40-7-5-5m68 5 5-5" fill="#596273" stroke="#353b48" stroke-width="4" stroke-linejoin="round"/><path d="M21 36h18m26 0h18" stroke="#a9e3f2" stroke-width="4"/>',
+  sunglasses: '<path d="M14 30h32l-3 24q-2 9-13 9T17 53zm40 0h32l-3 23q-2 10-13 10T57 54z" fill="#596273" stroke="#353b48" stroke-width="4" stroke-linejoin="round"/><path d="M46 37h8M14 30l-5-5m77 5 5-5" fill="none" stroke="#353b48" stroke-width="4" stroke-linecap="round"/><path d="M21 36h18m26 0h18" stroke="#a9e3f2" stroke-width="4"/>',
   socks: '<path d="M22 14h25v31q0 18-15 25H18q-7-4-2-11l14-12V14z" fill="#fff0d6" stroke="#746c79" stroke-width="4"/><path d="M53 14h25v31q0 18-15 25H49q-7-4-2-11l14-12V14z" fill="#ffd6a5" stroke="#746c79" stroke-width="4"/><path d="M22 27h25M53 27h25" stroke="#c58aa2" stroke-width="4"/>',
   shirt_dry: '<path d="M31 20l17-8 17 8 17 12-9 15-10-7v31H35V40l-10 7-9-15z" fill="#9bf6d5" stroke="#467e70" stroke-width="4" stroke-linejoin="round"/><path d="M40 14q10 13 16 0" fill="none" stroke="#fff" stroke-width="4"/>',
   shampoo: '<rect x="25" y="27" width="50" height="44" rx="10" fill="#caf0f8" stroke="#5a8d9a" stroke-width="4"/><rect x="38" y="16" width="24" height="14" rx="4" fill="#87c8d8" stroke="#5a8d9a" stroke-width="4"/><path d="M43 49h14m-14 9h14" stroke="#fff" stroke-width="4" stroke-linecap="round"/>',
@@ -861,7 +864,9 @@ const ITEM_ART = {
   binoculars: '<rect x="15" y="30" width="30" height="40" rx="10" fill="#7ea6d8" stroke="#46617f" stroke-width="4"/><rect x="55" y="30" width="30" height="40" rx="10" fill="#7ea6d8" stroke="#46617f" stroke-width="4"/><circle cx="30" cy="50" r="9" fill="#32485d"/><circle cx="70" cy="50" r="9" fill="#32485d"/><path d="M45 42h10" stroke="#46617f" stroke-width="6"/>',
   tent: '<path d="M12 69 48 15q3-5 6 0l34 54z" fill="#f4a261" stroke="#895432" stroke-width="4" stroke-linejoin="round"/><path d="M50 17v52M50 69 34 43" stroke="#fff1d2" stroke-width="4"/><path d="M12 69h76" stroke="#895432" stroke-width="5" stroke-linecap="round"/>',
   sleeping_bag: '<path d="M31 13q20-8 39 3l9 48q-1 12-14 13H35q-13-2-13-14z" fill="#b9a5e5" stroke="#7059b4" stroke-width="4"/><path d="M27 48h47M34 22l6 9m25-8-7 9" stroke="#fff" stroke-width="4" stroke-linecap="round"/>',
-  folding_chair: '<path d="m31 17 38 51m-38 0 38-51M23 32h53l-5 20H28z" fill="#7fc8e8" stroke="#28627b" stroke-width="4" stroke-linejoin="round"/><path d="m30 52-9 22m49-22 9 22" stroke="#28627b" stroke-width="5" stroke-linecap="round"/>'
+  folding_chair: '<path d="m31 17 38 51m-38 0 38-51M23 32h53l-5 20H28z" fill="#7fc8e8" stroke="#28627b" stroke-width="4" stroke-linejoin="round"/><path d="m30 52-9 22m49-22 9 22" stroke="#28627b" stroke-width="5" stroke-linecap="round"/>',
+  camping_gear: '<path d="M22 39q0-12 12-12h32q12 0 12 12v26q0 10-11 10H33q-11 0-11-10z" fill="#e6a56c" stroke="#895432" stroke-width="4"/><path d="M37 28q2-14 13-14t13 14M22 46h56M36 42v25m28-25v25" fill="none" stroke="#895432" stroke-width="4" stroke-linecap="round"/><rect x="44" y="46" width="12" height="12" rx="3" fill="#fff1d2" stroke="#895432" stroke-width="3"/>',
+  travel_car_seat: '<path d="M36 10q16-2 23 14l6 19q4 10 17 17 7 4 4 12H31q-15-2-13-16l4-29q2-16 14-17z" fill="#8fafd9" stroke="#4f688d" stroke-width="4" stroke-linejoin="round"/><path d="M37 20q9-1 13 10l6 17q3 7 12 13H34q-7-2-6-10l4-23q1-6 5-7z" fill="#dce8f5" stroke="#4f688d" stroke-width="3" stroke-linejoin="round"/><path d="m40 25 22 27m-9-11 12-7" fill="none" stroke="#4f688d" stroke-width="4" stroke-linecap="round"/><rect x="50" y="48" width="10" height="11" rx="3" fill="#f3c86a" stroke="#4f688d" stroke-width="3"/>'
 };
 
 let mode = "challenge";
