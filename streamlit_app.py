@@ -572,7 +572,7 @@ APP_HTML = r"""
     <div class="hero-badge" aria-hidden="true">🧳</div>
     <div>
       <h1>꼬마 여행단의 짐 싸기 여행!</h1>
-      <p>짐을 골라 목표 무게를 맞춰 봐요. ✈️</p>
+      <p>초등 4학년 2학기 수학, 소수의 덧셈과 뺄셈을 연습해요. ✈️</p>
     </div>
     <div class="airport-decor" aria-hidden="true">
       <span class="hero-plane">✈️</span>
@@ -594,7 +594,7 @@ APP_HTML = r"""
           <h3 id="learning-brief-title">이번 여행에서 뭘 해볼까요?</h3>
           <p class="learning-brief-intro">짐 무게를 소수로 더하고 빼서 목표 무게를 맞춰요. 계산을 적고 알맞은 짐을 찾아봐요.</p>
         </div>
-        <span class="learning-brief-stamp">GRADE 5<br>MATH ADVENTURE</span>
+        <span class="learning-brief-stamp">GRADE 4<br>MATH ADVENTURE</span>
       </div>
       <div class="learning-brief-grid">
         <section class="learning-brief-card" aria-labelledby="learning-goals-title">
