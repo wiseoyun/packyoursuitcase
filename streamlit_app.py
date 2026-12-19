@@ -588,7 +588,7 @@ APP_HTML = r"""
   <div class="game-grid">
     <section class="panel">
       <h2>🎒 컨베이어 벨트</h2>
-      <p class="hint">벨트가 멈추지 않고 계속 돌아가요. 배경을 좌우로 끌어 볼 수도 있고, 마음에 드는 짐은 캐리어로 끌어 담아요. 같은 물건은 최대 2개까지!</p>
+      <p class="hint">짐이 컨베이어 위를 천천히 지나가요. 배경을 좌우로 끌어 짐을 살펴보고, 마음에 드는 짐은 캐리어로 옮겨 담아요. 같은 물건은 최대 2개까지 담을 수 있어요!</p>
       <div id="item-grid" class="conveyor-window">
         <div id="conveyor-track" class="conveyor-track"></div>
         <div class="conveyor-belt" aria-hidden="true"></div>
@@ -792,7 +792,7 @@ const ITEM_ART = {
 };
 
 let mode = "challenge";
-let challengeIndex = 0;
+let challengeIndex = Math.floor(Math.random() * CHALLENGES.length);
 let bag = [];
 let dragging = null;
 let selectedSuitcase = null;
@@ -808,6 +808,7 @@ let audioContext = null;
 let musicMaster = null;
 let musicTimer = null;
 let musicStep = 0;
+let takeoffSoundError = "";
 
 function weightText(tenths) {
   return `${Math.floor(tenths / 10)}.${tenths % 10} kg`;
@@ -888,6 +889,52 @@ function playOverweightAlarm() {
   }, () => {
     document.getElementById("warning-audio-note").textContent =
       "경고음이 재생되지 않아요. 화면 안내를 확인해 주세요.";
+  });
+}
+
+function playTakeoffSound(delay = 0.7) {
+  takeoffSoundError = "";
+  const AudioContextType = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextType) {
+    takeoffSoundError = " 이 브라우저에서는 비행기 소리를 재생할 수 없어요.";
+    return;
+  }
+  if (!audioContext) audioContext = new AudioContextType();
+
+  audioContext.resume().then(() => {
+    const duration = 3.8;
+    const startAt = audioContext.currentTime + delay;
+    const buffer = audioContext.createBuffer(
+      1,
+      Math.ceil(audioContext.sampleRate * duration),
+      audioContext.sampleRate
+    );
+    const samples = buffer.getChannelData(0);
+    for (let index = 0; index < samples.length; index += 1) {
+      samples[index] = Math.random() * 2 - 1;
+    }
+
+    const source = audioContext.createBufferSource();
+    const filter = audioContext.createBiquadFilter();
+    const volume = audioContext.createGain();
+    source.buffer = buffer;
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(400, startAt);
+    filter.frequency.exponentialRampToValueAtTime(1800, startAt + 1.4);
+    filter.frequency.exponentialRampToValueAtTime(300, startAt + duration);
+    volume.gain.setValueAtTime(0.0001, startAt);
+    volume.gain.exponentialRampToValueAtTime(0.16, startAt + 0.55);
+    volume.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
+    source.connect(filter);
+    filter.connect(volume);
+    volume.connect(audioContext.destination);
+    source.start(startAt);
+    source.stop(startAt + duration);
+  }, () => {
+    takeoffSoundError = " 비행기 소리를 재생할 수 없어요.";
+    if (!document.getElementById("departure-modal").classList.contains("hidden")) {
+      document.getElementById("departure-copy").textContent += takeoffSoundError;
+    }
   });
 }
 
@@ -1058,6 +1105,7 @@ function closeCertificate(startDeparture = true) {
     certificate.classList.remove("folding");
     return;
   }
+  playTakeoffSound();
   certificate.classList.remove("folding");
   void certificate.offsetWidth;
   certificate.classList.add("folding");
@@ -1079,7 +1127,7 @@ function showDeparture() {
   void departure.offsetWidth;
   departure.classList.add("departing");
   document.getElementById("departure-copy").textContent =
-    `🧳 ${studentName} 친구의 짐 싸기 완료! 비행기가 이륙해요 ✈️`;
+    `🧳 ${studentName} 친구의 짐 싸기 완료! 비행기가 이륙해요 ✈️${takeoffSoundError}`;
   window.setTimeout(() => {
     departure.classList.remove("departing");
     departure.classList.add("hidden");
