@@ -54,6 +54,8 @@ ITEMS = {
     "tent": {"name": "캠핑 텐트", "weight": 800, "color": "#f4a261"},
     "sleeping_bag": {"name": "침낭", "weight": 350, "color": "#b9a5e5"},
     "folding_chair": {"name": "접이식 의자", "weight": 520, "color": "#7fc8e8"},
+    "camping_gear": {"name": "캠핑 장비 가방", "weight": 785, "color": "#e6a56c"},
+    "travel_car_seat": {"name": "여행용 카시트", "weight": 677, "color": "#8fafd9"},
 }
 
 APP_HTML = r"""
@@ -889,6 +891,9 @@ function weightText(hundredths) {
 
 function targetWeightText(hundredths) {
   if (mode === "challenge" && difficulty === "easy") return `${hundredths / 100} kg`;
+  if (mode === "challenge" && difficulty === "challenge") {
+    return `${(hundredths / 100).toFixed(2)} kg`;
+  }
   return weightText(hundredths);
 }
 
@@ -913,7 +918,7 @@ function generateChallenge(level, previousTarget = null) {
   const tenthsSlots = tenthsItems.flatMap(item => [item, item]);
   const hundredthsSlots = hundredthsItems.flatMap(item => [item, item]);
   for (let attempt = 0; attempt < 1000; attempt += 1) {
-    const itemCount = 3 + Math.floor(Math.random() * 2);
+    const itemCount = 3 + Math.floor(Math.random() * 5);
     const hundredthsCount = level === "easy"
       ? 0
       : level === "normal"
@@ -931,7 +936,7 @@ function generateChallenge(level, previousTarget = null) {
       ? target % 100 === 0
       : level === "normal"
         ? target % 10 === 0
-        : target % 10 !== 0;
+        : target % 10 !== 0 || target === 1500;
     if (
       target > 0 &&
       target <= 1500 &&
