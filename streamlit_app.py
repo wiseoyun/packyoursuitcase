@@ -913,7 +913,7 @@ function generateChallenge(level, previousTarget = null) {
   const tenthsSlots = tenthsItems.flatMap(item => [item, item]);
   const hundredthsSlots = hundredthsItems.flatMap(item => [item, item]);
   for (let attempt = 0; attempt < 1000; attempt += 1) {
-    const itemCount = 3 + Math.floor(Math.random() * 6);
+    const itemCount = 3 + Math.floor(Math.random() * 2);
     const hundredthsCount = level === "easy"
       ? 0
       : level === "normal"
@@ -1479,32 +1479,7 @@ function clearBag() {
 
 function newChallenge() {
   currentChallenge = generateChallenge(difficulty, currentChallenge.target);
-  bag = [];
-  closeCertificate(false);
-  closeOverweightWarning();
-  wasOverweight = false;
-  renderBag();
-
-  if (musicTimer !== null) window.clearInterval(musicTimer);
-  musicTimer = null;
-  if (musicMaster && audioContext) {
-    musicMaster.gain.setTargetAtTime(0.0001, audioContext.currentTime, 0.04);
-  }
-
-  selectedSuitcase = null;
-  selectedDestination = null;
-  studentName = "";
-  document.getElementById("student-name").value = "";
-  document.getElementById("game-screen").classList.add("hidden");
-  document.getElementById("suitcase-picker").classList.remove("hidden");
-  document.getElementById("music-status").textContent = musicEnabled
-    ? "여행지를 골라 보세요."
-    : "음악 꺼짐";
-  renderSuitcaseOptions();
-  renderDestinationOptions();
-  updateSuitcaseArtwork();
-  updateDifficultyButtons();
-  updateStartButton();
+  updateDisplay();
 }
 
 function startDrag(event, source, value) {
