@@ -517,8 +517,9 @@ APP_HTML = r"""
     to { opacity: 1; transform: translateY(0) scale(1); }
   }
   @keyframes plane-takeoff {
-    0% { left: -22%; bottom: 13%; transform: rotate(-4deg) scale(.75); }
-    42% { left: 22%; bottom: 21%; transform: rotate(-8deg) scale(.92); }
+    0% { left: -22%; bottom: 13%; transform: rotate(-2deg) scale(.75); }
+    40% { left: 22%; bottom: 13%; transform: rotate(0) scale(.92); }
+    42% { left: 24%; bottom: 20%; transform: rotate(-8deg) scale(.92); }
     100% { left: 78%; bottom: 58%; transform: rotate(-18deg) scale(.42); }
   }
   @keyframes departure-copy {
@@ -1307,7 +1308,7 @@ function showDeparture() {
     continueButton.classList.remove("hidden");
     departure.classList.add("ready");
     continueButton.focus();
-  }, 2000);
+  }, 840);
 }
 
 function returnToStart() {
