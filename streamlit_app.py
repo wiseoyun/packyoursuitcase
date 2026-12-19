@@ -231,9 +231,6 @@ APP_HTML = r"""
     position: relative; z-index: 1; display: flex; width: max-content;
     animation: conveyor-move 64s linear infinite;
   }
-  .conveyor-window:hover .conveyor-track {
-    animation-duration: 110s;
-  }
   .conveyor-group { display: flex; flex: 0 0 auto; gap: 10px; padding-right: 10px; }
   @keyframes conveyor-move { to { transform: translateX(-50%); } }
   .item-card {
