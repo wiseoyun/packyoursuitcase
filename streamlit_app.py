@@ -239,7 +239,8 @@ APP_HTML = r"""
     cursor: grab; user-select: none;
   }
   .item-card:active { cursor: grabbing; }
-  .item-card:hover { border-color: #ffbd8b; transform: translateY(-2px); }
+  .item-card:hover { border-color: #ffbd8b; }
+  .conveyor-window .item-card button:hover { transform: none; box-shadow: none; }
   .item-card .add-button:disabled { background: #aaa1ad; cursor: not-allowed; }
   .conveyor-belt {
     position: absolute; right: 0; bottom: 0; left: 0; height: 15px;
