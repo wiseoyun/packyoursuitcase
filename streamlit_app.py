@@ -1304,7 +1304,6 @@ function showDeparture() {
   document.getElementById("departure-copy").textContent =
     `${studentName} 친구, 여행을 떠나요! ✈️${takeoffSoundError}`;
   window.setTimeout(() => {
-    departure.classList.remove("departing");
     continueButton.classList.remove("hidden");
     departure.classList.add("ready");
     continueButton.focus();
